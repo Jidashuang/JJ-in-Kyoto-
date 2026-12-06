@@ -1,5 +1,7 @@
 # Kyoto by JJ
 
+> 京都のコーヒー・本・古いお店・腰を下ろせる場所など、静かな楽しみを紹介する街ガイドサイト（個人プロジェクト・制作中）。
+
 A curated city guide to Kyoto’s quieter pleasures — coffee, books, old shops, and somewhere to sit.  
 Built with an editorial, magazine-inspired aesthetic using Next.js App Router and static-first rendering.
 
@@ -29,7 +31,7 @@ This project is a content-first Kyoto travel guide with:
 
 ## Project Architecture
 
-```Kyoto annai/kyoto-guide/README.md#L1-200
+```text
 kyoto-guide/
 ├── src/
 │   ├── app/
@@ -87,15 +89,9 @@ The app includes baseline technical SEO:
 - `robots.txt` from `src/app/robots.ts`
 - favicon + icon declarations
 
-### Important: Set your production domain
+### Status
 
-Set `NEXT_PUBLIC_SITE_URL` in Vercel before release, for example:
-
-```bash
-NEXT_PUBLIC_SITE_URL=https://jjinkyoto.com
-```
-
-The app falls back to `https://kyoto-guide.vercel.app` until the custom domain is ready.
+Work in progress — not yet deployed to a public domain. Any fallback URL in the code is a placeholder and is not operated by me.
 
 ---
 
@@ -108,13 +104,13 @@ The app falls back to `https://kyoto-guide.vercel.app` until the custom domain i
 
 ### Install
 
-```Kyoto annai/kyoto-guide/README.md#L1-10
+```bash
 npm install
 ```
 
 ### Run dev server
 
-```Kyoto annai/kyoto-guide/README.md#L1-10
+```bash
 npm run dev
 ```
 
@@ -122,14 +118,14 @@ Open `http://localhost:3000`.
 
 ### Production build (must pass before deploy)
 
-```Kyoto annai/kyoto-guide/README.md#L1-10
+```bash
 npm run build
 npm run start
 ```
 
 ### Lint
 
-```Kyoto annai/kyoto-guide/README.md#L1-10
+```bash
 npm run lint
 ```
 
@@ -218,4 +214,4 @@ After deployment, validate:
 
 ## License
 
-Private project. Update license terms if publishing publicly.
+Portfolio project. All rights reserved.
