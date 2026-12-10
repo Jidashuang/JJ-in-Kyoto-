@@ -1,0 +1,4 @@
+scripts:
+  setup: |
+    set -u
+    npm ci || echo "setup: 1 失败"
