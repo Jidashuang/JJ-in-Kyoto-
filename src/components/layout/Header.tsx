@@ -6,72 +6,51 @@ import { useState, useEffect, startTransition } from "react";
 import { Menu, X } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/utils";
-
-const navLinks = [
-  { href: "/neighborhoods", label: "Neighborhoods" },
-  { href: "/features", label: "Routes" },
-  { href: "/places", label: "All Places" },
-  { href: "/map", label: "Area Guide" },
-  { href: "/about", label: "About" },
-];
+import { ISSUE_EN, ISSUE_JA, Wordmark, navLinks } from "@/components/layout/site-nav";
 
 export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
-  // Close mobile menu on route change
   useEffect(() => {
     startTransition(() => {
       setMobileOpen(false);
     });
   }, [pathname]);
 
-  // Add shadow/blur on scroll
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 8);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 bg-white/95 backdrop-blur-sm transition-shadow duration-200",
-        scrolled
-          ? "shadow-[rgba(0,0,0,0.06)_0px_0px_0px_1px,rgba(0,0,0,0.04)_0px_1px_2px]"
-          : "border-b border-black/5",
-      )}
-    >
+    <header className="sticky top-0 z-50 border-b-[3px] border-double border-foreground bg-background/95 backdrop-blur-sm">
       <Container>
-        <div className="flex h-[72px] items-center justify-between">
+        <div className="hidden items-center justify-between border-b border-border py-1.5 font-sans text-[0.7rem] tracking-[0.12em] text-muted-foreground md:flex">
+          <span>{ISSUE_JA}</span>
+          <span className="uppercase">A personal guide to Kyoto&apos;s quieter rooms</span>
+          <span className="uppercase">{ISSUE_EN}</span>
+        </div>
+        <div className="flex h-16 items-center justify-between">
           <Link
             href="/"
-            className="font-serif text-[1.45rem] font-[300] leading-none text-foreground transition-opacity hover:opacity-60 focus-visible:opacity-60"
+            className="text-foreground transition-colors hover:text-bengara"
             aria-label="Kyoto by JJ — home"
           >
-            Kyoto by JJ
+            <Wordmark />
           </Link>
 
-          <nav
-            aria-label="Main navigation"
-            className="hidden lg:flex items-center gap-8"
-          >
-            {navLinks.map(({ href, label }) => {
-              const active =
-                href === "/" ? pathname === "/" : pathname.startsWith(href);
-
+          <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
+            {navLinks.map(({ href, ja, label }) => {
+              const active = pathname.startsWith(href);
               return (
                 <Link
                   key={href}
                   href={href}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative font-sans text-[0.94rem] leading-[1.47] tracking-[0.15px] font-medium transition-colors",
+                    "py-2 font-sans text-[0.9rem] tracking-[0.03em] transition-colors",
                     active
-                      ? "text-foreground after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:bg-[#777169]"
-                      : "text-muted-foreground hover:text-foreground",
+                      ? "text-bengara"
+                      : "text-foreground hover:text-bengara",
                   )}
                 >
+                  <span className="mr-1.5 font-mincho">{ja}</span>
                   {label}
                 </Link>
               );
@@ -80,39 +59,33 @@ export function Header() {
 
           <button
             type="button"
-            className="lg:hidden -mr-1 flex h-9 w-9 items-center justify-center rounded-full border border-black/5 bg-white text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+            className="-mr-2 flex h-11 w-11 items-center justify-center text-foreground transition-colors hover:text-bengara lg:hidden"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
           >
-            {mobileOpen ? (
-              <X size={18} strokeWidth={1.5} />
-            ) : (
-              <Menu size={18} strokeWidth={1.5} />
-            )}
+            {mobileOpen ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
           </button>
         </div>
       </Container>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-black/5 bg-white">
+        <div className="border-t border-border bg-background lg:hidden">
           <Container>
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-1 py-4">
-              {navLinks.map(({ href, label }) => {
-                const active =
-                  href === "/" ? pathname === "/" : pathname.startsWith(href);
-
+            <nav aria-label="Mobile navigation" className="flex flex-col py-2">
+              {navLinks.map(({ href, ja, label }) => {
+                const active = pathname.startsWith(href);
                 return (
                   <Link
                     key={href}
                     href={href}
+                    aria-current={active ? "page" : undefined}
                     className={cn(
-                      "rounded-xl border border-transparent px-3 py-2.5 font-sans text-[0.94rem] leading-[1.47] tracking-[0.15px] transition-colors",
-                      active
-                        ? "border-black/5 bg-[#f5f2ef] text-foreground"
-                        : "text-muted-foreground hover:text-foreground",
+                      "flex items-baseline gap-4 border-b border-border py-3.5 font-sans text-[1rem] last:border-b-0",
+                      active ? "text-bengara" : "text-foreground",
                     )}
                   >
+                    <span className="w-10 font-mincho text-[1.1rem]">{ja}</span>
                     {label}
                   </Link>
                 );

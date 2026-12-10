@@ -90,8 +90,6 @@ export default function FeaturesPage() {
       return b.visibleCount - a.visibleCount;
     });
 
-  const routeFeatures = rankedFeatures.filter((item) => item.feature.kind === "route");
-  const editorialFeatures = rankedFeatures.filter((item) => item.feature.kind !== "route");
 
   const strongFeatures = rankedFeatures.filter((item) => item.strongCount >= 2);
   const conciseFeatures = rankedFeatures.filter((item) => item.strongCount < 2);
@@ -126,8 +124,8 @@ export default function FeaturesPage() {
             </div>
 
             <TextNoteCard
-              title="Current mix"
-              body={`${strongFeatures.length} stronger features (2+ hero/standard places), plus ${conciseFeatures.length} concise features when the source set is lighter.`}
+              title="How to read these"
+              body="Collections gather places around a mood; routes put them in walking order. Pick one, then let the rest of the day stay half-open."
               tone="ink"
             />
           </div>
@@ -139,12 +137,8 @@ export default function FeaturesPage() {
                 title={hero.feature.title}
                 excerpt={hero.feature.intro}
                 image={hero.feature.coverImage}
-                eyebrow={`Primary ${kindLabel(hero.feature.kind)} · ${hero.strongCount} strong places`}
-                footer={
-                  hero.minimalCount > 0
-                    ? `${hero.heroCount} hero · ${hero.standardCount} standard · ${hero.minimalCount} minimal`
-                    : `${hero.heroCount} hero · ${hero.standardCount} standard`
-                }
+                eyebrow={`${kindLabel(hero.feature.kind)} · ${hero.strongCount + hero.minimalCount} places`}
+                footer={hero.feature.subtitle}
               />
             </div>
           )}
@@ -156,10 +150,10 @@ export default function FeaturesPage() {
           <Container>
             <div className="mb-8 flex items-end justify-between gap-4">
               <div>
-                <p className="editorial-kicker mb-3">Prioritized features</p>
+                <p className="editorial-kicker mb-3">Collections</p>
                 <div className="editorial-rule mb-6 max-w-48" />
                 <Heading as="h2" size="md" font="serif">
-                  Start with the strongest editorial sets.
+                  Start with one of these.
                 </Heading>
               </div>
               <Link
@@ -178,10 +172,7 @@ export default function FeaturesPage() {
                   areas.length > 0
                     ? `${kindLabel(feature.kind)} · ${areas.slice(0, 2).join(" · ")}`
                     : kindLabel(feature.kind);
-                const footer =
-                  item.minimalCount > 0
-                    ? `${item.strongCount} strong · ${item.minimalCount} minimal`
-                    : `${item.strongCount} strong places`;
+                const footer = `${item.strongCount + item.minimalCount} places`;
 
                 if (index === 0) {
                   return (
@@ -219,10 +210,10 @@ export default function FeaturesPage() {
         <section className="border-b border-border py-14 md:py-16">
           <Container>
             <div className="mb-8">
-              <p className="editorial-kicker mb-3">Concise reads</p>
+              <p className="editorial-kicker mb-3">Shorter reads</p>
               <div className="editorial-rule mb-6 max-w-52" />
               <Heading as="h2" size="md" font="serif" className="text-balance">
-                Keep these short and selective.
+                Smaller sets, for a free hour.
               </Heading>
             </div>
 
@@ -235,12 +226,8 @@ export default function FeaturesPage() {
                     title={item.feature.title}
                     excerpt={item.feature.intro}
                     image={item.feature.coverImage}
-                    eyebrow={`${kindLabel(item.feature.kind)} · ${item.strongCount} strong`}
-                    footer={
-                      item.minimalCount > 0
-                        ? `${item.minimalCount} supporting minimal places`
-                        : "Focused curation"
-                    }
+                    eyebrow={kindLabel(item.feature.kind)}
+                    footer={`${item.strongCount + item.minimalCount} places`}
                     tone="warm"
                   />
                 ))}
@@ -248,12 +235,8 @@ export default function FeaturesPage() {
 
               <div className="grid grid-cols-1 gap-4 lg:col-span-4">
                 <TextNoteCard
-                  title="How to read this page"
-                  body={
-                    routeFeatures.length > editorialFeatures.length
-                      ? "Route-heavy set right now: pick one strong route first, then add one concise theme."
-                      : "Theme-heavy set right now: pick one strong collection first, then one route if timing allows."
-                  }
+                  title="One at a time"
+                  body="Pick one collection first, then a shorter read if the afternoon allows."
                   tone="ink"
                 />
 
@@ -264,7 +247,7 @@ export default function FeaturesPage() {
                     title={item.feature.title}
                     excerpt={item.feature.intro}
                     image={item.feature.coverImage}
-                    eyebrow={`${kindLabel(item.feature.kind)} · ${item.strongCount} strong`}
+                    eyebrow={kindLabel(item.feature.kind)}
                   />
                 ))}
               </div>

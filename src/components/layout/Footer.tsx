@@ -1,59 +1,43 @@
 import Link from "next/link";
 import { Container } from "./Container";
-
-const footerLinks = [
-  { href: "/neighborhoods", label: "Neighborhoods" },
-  { href: "/features", label: "Routes" },
-  { href: "/places", label: "All Places" },
-  { href: "/map", label: "Area Guide" },
-  { href: "/about", label: "About" },
-];
+import { ISSUE_JA, Wordmark, navLinks } from "./site-nav";
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-auto border-t border-black/5 bg-[#f5f5f5]">
+    <footer className="mt-auto border-t-[3px] border-double border-foreground bg-background">
       <Container>
         <div className="flex flex-col gap-10 py-14 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex flex-col gap-3 max-w-xs">
-            <Link
-              href="/"
-              className="font-serif text-[1.5rem] font-[300] text-foreground hover:opacity-60 transition-opacity"
-            >
-              Kyoto by JJ
+          <div className="flex max-w-sm flex-col gap-4">
+            <Link href="/" className="text-foreground transition-colors hover:text-bengara">
+              <Wordmark />
             </Link>
-            <div className="editorial-rule max-w-28" />
-            <p className="font-sans text-[0.94rem] leading-[1.47] tracking-[0.15px] text-muted-foreground">
+            <p className="font-sans text-[0.94rem] leading-[1.75] text-muted-foreground">
               A calm, selective guide to Kyoto — coffee, books, old shops, and
-              quiet rooms.
+              quiet rooms. Edited by hand, one visit at a time.
             </p>
           </div>
 
-          <nav
-            aria-label="Footer navigation"
-            className="flex flex-col gap-3 sm:items-end"
-          >
-            {footerLinks.map((link) => (
+          <nav aria-label="Footer navigation" className="flex flex-col gap-1 sm:items-end">
+            {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="font-sans text-[0.94rem] leading-[1.47] tracking-[0.15px] text-muted-foreground hover:text-foreground transition-colors"
+                className="py-1.5 font-sans text-[0.94rem] text-foreground transition-colors hover:text-bengara"
               >
+                <span className="mr-2 font-mincho text-muted-foreground">{link.ja}</span>
                 {link.label}
               </Link>
             ))}
           </nav>
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-black/5 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-sans text-[0.81rem] leading-[1.38] text-muted-foreground/70">
-            &copy; {year} Kyoto by JJ. All rights reserved.
+        <div className="flex flex-col gap-2 border-t border-border py-6 font-sans text-[0.78rem] tracking-[0.04em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            {ISSUE_JA} — &copy; {year} Kyoto by JJ
           </p>
-          <p className="font-sans text-[0.81rem] leading-[1.38] text-muted-foreground/50">
-            Edited from personal visits and careful source notes. Details can
-            change; please verify before you go.
-          </p>
+          <p>Details change. Please check hours before you go.</p>
         </div>
       </Container>
     </footer>

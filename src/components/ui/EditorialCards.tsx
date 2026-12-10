@@ -62,7 +62,7 @@ export function LeadEditorialCard({
           </p>
         )}
         <p className="mt-auto font-sans text-[0.94rem] leading-[1.47] tracking-[0.15px] text-muted-foreground/70">
-          Open Story
+          Read →
         </p>
       </div>
     </Link>
@@ -85,8 +85,8 @@ export function StandardEditorialCard({
       className={cn(
         "group flex h-full flex-col overflow-hidden rounded-3xl border transition-colors",
         tone === "warm"
-          ? "border-transparent bg-[#f5f2ef]/80 shadow-[rgba(78,50,23,0.04)_0px_6px_16px]"
-          : "border-border bg-white shadow-[rgba(0,0,0,0.075)_0px_0px_0px_0.5px_inset,rgba(0,0,0,0.06)_0px_0px_0px_1px,rgba(0,0,0,0.04)_0px_1px_2px,rgba(0,0,0,0.04)_0px_2px_4px]",
+          ? "border-transparent bg-secondary"
+          : "border-border bg-card",
         className,
       )}
     >
@@ -136,7 +136,7 @@ export function CompactEditorialCard({
     <Link
       href={href}
       className={cn(
-        "group flex gap-3 rounded-2xl border border-border bg-[#f5f5f5] p-3 transition-colors hover:border-black/15",
+        "group flex gap-3 rounded-2xl border border-border bg-secondary p-3 transition-colors hover:border-black/15",
         className,
       )}
     >
@@ -187,7 +187,7 @@ export function TextNoteCard({
     "flex h-full flex-col gap-3 rounded-3xl border p-5",
     tone === "ink"
       ? "note-panel"
-      : "border-border bg-[#f5f5f5] text-foreground shadow-[rgba(0,0,0,0.075)_0px_0px_0px_0.5px_inset]",
+      : "border-border bg-secondary text-foreground",
     className,
   );
 

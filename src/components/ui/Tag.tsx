@@ -10,10 +10,10 @@ interface TagProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantClasses: Record<TagVariant, string> = {
-  default:  'border border-black/5 bg-[#f5f5f5] text-[#4e4e4e]',
-  category: 'border border-transparent bg-[#f5f2ef]/80 text-foreground shadow-[rgba(78,50,23,0.04)_0px_6px_16px]',
-  label:    'border border-transparent bg-black text-white',
-  outline:  'border border-[#e5e5e5] text-[#4e4e4e] bg-transparent',
+  default:  'border border-border bg-transparent text-muted-foreground',
+  category: 'border border-foreground/40 bg-transparent text-foreground',
+  label:    'border border-bengara bg-bengara text-background',
+  outline:  'border border-border text-muted-foreground bg-transparent',
 }
 
 const sizeClasses: Record<TagSize, string> = {
@@ -40,7 +40,7 @@ export function Tag({
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full font-sans',
+        'inline-flex items-center rounded-sm font-sans',
         variantClasses[variant],
         sizeClasses[size],
         className,

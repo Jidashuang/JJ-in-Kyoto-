@@ -132,7 +132,7 @@ export default function MapPage() {
               const cardClass =
                 tone === "paper"
                   ? "border border-border bg-background"
-                  : "border border-border bg-[#f5f2ef]/60";
+                  : "border border-border bg-secondary";
 
               return (
                 <article

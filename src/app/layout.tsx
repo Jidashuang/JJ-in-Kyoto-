@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -14,16 +14,18 @@ const siteDescription =
 
 /* ─── Fonts ──────────────────────────────────────────────────────────────── */
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
+// Japanese fonts (Zen Kaku Gothic New for body, Shippori Mincho B1 for display)
+// load from Google Fonts at runtime: their CSS is split into ~120 unicode-range
+// chunks, so the browser only fetches the glyphs a page actually uses.
+// Self-hosting them through next/font would download every chunk at build.
+const JP_FONTS_HREF =
+  "https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap";
 
+// Latin display: Cormorant Garamond.
 const displayFont = Cormorant_Garamond({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -116,9 +118,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${displayFont.variable}`}
+      className={displayFont.variable}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link rel="stylesheet" href={JP_FONTS_HREF} />
+      </head>
       <body className="flex min-h-dvh flex-col bg-background text-foreground antialiased">
         <StructuredData data={websiteJsonLd()} />
         <Header />

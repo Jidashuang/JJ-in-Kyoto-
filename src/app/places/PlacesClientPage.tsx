@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Container } from "@/components/layout/Container";
-import { SmartImage } from "@/components/media/SmartImage";
-import { Heading } from "@/components/ui/Heading";
-import { Tag, TagList } from "@/components/ui/Tag";
+import { Tag } from "@/components/ui/Tag";
 import { PLACE_CATEGORIES, PLACE_INTENT_GROUPS } from "@/data/place-taxonomy";
 import { places } from "@/data/places";
+import { neighborhoodJa } from "@/data/neighborhood-display";
 import { selectPlacesForSurface } from "@/lib/place-display-selectors";
 import {
   getPlaceNeighborhoodBucket,
@@ -40,85 +39,73 @@ function resolveAreaLabel(params: {
 type PlaceCardProps = {
   slug: string;
   title: string;
-  titleJa?: string;
+  titleEn?: string;
   category: string[];
   neighborhood: string;
   canonicalNeighborhood?: string;
   subarea?: string;
-  tags: string[];
+  essence?: string;
   excerpt: string;
-  curatorNote?: string;
   topPick: boolean;
-  heroImage: string;
 };
 
-function PlaceCard({
+const numberBySlug = new Map(
+  places.map((place, i) => [place.slug, `NO.${String(i + 1).padStart(3, "0")}`]),
+);
+
+/** One row of the 索引: number, name, area, category, a line of description. */
+function PlaceRow({
   slug,
   title,
-  titleJa,
+  titleEn,
   category,
   neighborhood,
   canonicalNeighborhood,
   subarea,
-  tags,
+  essence,
   excerpt,
-  curatorNote,
   topPick,
-  heroImage,
 }: PlaceCardProps) {
+  const placed = neighborhood !== "kyoto";
   const area = resolveAreaLabel({ neighborhood, canonicalNeighborhood, subarea });
-  const note = curatorNote?.trim() || excerpt;
+  const ja = placed ? neighborhoodJa(neighborhood) : undefined;
+  const line = essence?.trim() || excerpt;
 
   return (
-    <Link
-      href={`/places/${slug}`}
-      className="group flex flex-col gap-0 overflow-hidden border border-border bg-background transition-colors hover:border-foreground/20"
-    >
-      <div className="relative overflow-hidden border-b border-border/70">
-        <SmartImage
-          src={heroImage}
-          alt={title}
-          fallbackLabel={category[0]}
-          fallbackTitle={title}
-          className="aspect-[4/3] w-full"
-          imgClassName="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-        />
-        {topPick && (
-          <span className="absolute left-3 top-3 label-xs rounded-sm bg-foreground px-2 py-1 text-primary-foreground">
-            Top Pick
+    <li className="border-t border-border">
+      <Link href={`/places/${slug}`} className="group flex items-baseline gap-5 py-5">
+        <span className="w-16 shrink-0 font-sans text-[0.72rem] tracking-[0.1em] text-bengara">
+          {numberBySlug.get(slug)}
+        </span>
+        <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <span className="flex items-baseline gap-2.5">
+              <span className="font-serif text-[1.55rem] leading-[1.15] transition-colors group-hover:text-bengara">
+                {title}
+              </span>
+              {topPick && (
+                <span className="hanko h-5 w-5 text-[0.65rem]" title="Editor’s pick">
+                  選
+                </span>
+              )}
+            </span>
+            <span className="font-sans text-[0.75rem] text-muted-foreground">
+              {[placed ? (ja ? `${ja} ${area.canonical}` : area.canonical) : undefined, category[0]]
+                .filter(Boolean)
+                .join(" · ")}
+            </span>
           </span>
-        )}
-      </div>
-
-      <div className="flex flex-1 flex-col gap-3 p-5 pb-6">
-        <p className="label-xs text-muted-foreground/60">{area.label}</p>
-
-        <div>
-          <h3 className="font-serif text-lg leading-snug text-foreground transition-opacity group-hover:opacity-70">
-            {title}
-          </h3>
-          {titleJa && (
-            <p className="mt-0.5 font-sans text-xs text-muted-foreground/60">
-              {titleJa}
-            </p>
+          {titleEn && titleEn !== title && (
+            <span className="font-sans text-[0.8rem] text-muted-foreground">{titleEn}</span>
           )}
-        </div>
-
-        <div className="space-y-2">
-          <p className="label-xs text-muted-foreground/60">Curator note</p>
-          <p className="line-clamp-3 font-sans text-sm leading-relaxed text-muted-foreground">
-            {note}
-          </p>
-        </div>
-
-        <div className="mt-auto flex flex-col gap-2 pt-1">
-          <TagList tags={category} variant="category" size="sm" />
-          {tags.length > 0 && (
-            <TagList tags={tags.slice(0, 3)} variant="default" size="sm" />
+          {line && (
+            <span className="line-clamp-2 font-sans text-[0.88rem] leading-[1.65] text-foreground/75">
+              {line}
+            </span>
           )}
-        </div>
-      </div>
-    </Link>
+        </span>
+      </Link>
+    </li>
   );
 }
 
@@ -285,20 +272,22 @@ export default function PlacesClientPage() {
 
   return (
     <>
-      <section className="border-b border-border bg-muted/20 py-14 md:py-20">
-        <Container>
-          <div className="flex max-w-2xl flex-col gap-4">
-            <p className="label-xs text-muted-foreground/60">Kyoto by JJ</p>
-            <Heading as="h1" size="xl" font="serif">
-              Places
-            </Heading>
-            <p className="font-sans text-base leading-relaxed text-muted-foreground">
-              Browse by travel intent first, then refine by area, category, and
-              tags when you need precision.
+      <Container>
+        <section className="border-b border-border py-[clamp(48px,6vw,80px)]">
+          <div className="flex flex-wrap items-baseline gap-x-7 gap-y-3">
+            <h1 className="font-mincho text-[clamp(3rem,5vw,4rem)] font-extrabold leading-none">
+              索引
+            </h1>
+            <p className="font-serif text-[clamp(1.4rem,2.4vw,1.9rem)] italic leading-[1.25] text-foreground/75">
+              Every place in this issue, in the order it was filed.
             </p>
           </div>
-        </Container>
-      </section>
+          <p className="mt-5 max-w-[36rem] font-sans text-[0.95rem] leading-[1.8] text-muted-foreground">
+            Start with a kind of stop, then narrow by area if you need to. The
+            red 選 marks the editor’s picks.
+          </p>
+        </section>
+      </Container>
 
       <Container>
         <div className="border-b border-border py-6">
@@ -397,27 +386,23 @@ export default function PlacesClientPage() {
               of <span className="font-medium text-foreground">{visiblePlaces.length}</span>{" "}
               places
             </p>
-            <p className="hidden font-sans text-xs italic text-muted-foreground/50 sm:block">
-              Editorial picks for atmosphere-first travel
-            </p>
           </div>
         </div>
       </Container>
 
       <Container className="py-10 pb-24">
         {filteredPlaces.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="grid grid-cols-1 gap-x-16 lg:grid-cols-2">
             {filteredPlaces.map((place) => (
-              <PlaceCard key={place.slug} {...place} />
+              <PlaceRow key={place.slug} {...place} />
             ))}
-          </div>
+          </ol>
         ) : (
           <EmptyState onReset={resetFilters} />
         )}
 
-        <p className="mt-14 text-center font-sans text-xs text-muted-foreground/40">
-          More places are added as the guide grows. Last reviewed from source
-          material.
+        <p className="mt-14 border-t border-border pt-6 text-center font-sans text-xs text-muted-foreground">
+          More places are added as the guide grows. Hours change — check before you go.
         </p>
       </Container>
     </>

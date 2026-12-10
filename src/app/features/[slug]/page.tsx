@@ -93,7 +93,7 @@ function buildLeadFraming(input: {
   if (kind === "essay") {
     return strongCount >= 2
       ? "Read this as an editorial argument first, then pick only the strongest matching places."
-      : "Read this mainly as context: place anchors are intentionally minimal here.";
+      : "Read this mainly as context: the list of places here is deliberately short.";
   }
 
   if (strongCount >= 3) {
@@ -504,7 +504,7 @@ export default async function FeatureDetailPage({
             ) : (
               <div className="max-w-3xl border border-border/70 bg-muted/15 p-5">
                 <p className="font-sans text-sm text-muted-foreground leading-relaxed">
-                  No hero or standard anchors are available yet, so this page stays concise.
+                  A short collection — the list below is the whole of it.
                 </p>
               </div>
             )}
@@ -514,7 +514,7 @@ export default async function FeatureDetailPage({
                 <div className="mb-4">
                   <p className="editorial-kicker mb-2">Also noted</p>
                   <p className="font-sans text-sm leading-relaxed text-muted-foreground">
-                    Supporting entries with lower display confidence.
+                    A few more worth knowing about.
                   </p>
                 </div>
                 <div className="reference-shelf flex flex-col gap-3 p-4">

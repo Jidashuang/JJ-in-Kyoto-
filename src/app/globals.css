@@ -9,11 +9,19 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Kyoto by JJ — 喫茶ノート (Kissa Notebook)
+ * Paper, sumi ink, one bengara red. Hairlines instead of shadows,
+ * near-square corners, mincho for Japanese, Cormorant for Latin display.
+ * See DESIGN.md for the full rules.
+ */
+
 @theme inline {
-    --font-sans: var(--font-inter);
-    --font-serif: var(--font-display);
-    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-        "Liberation Mono", "Courier New", monospace;
+    --font-sans: var(--font-body), "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    /* Latin glyphs render in Cormorant, Japanese falls through to Shippori Mincho. */
+    --font-serif: var(--font-display), var(--font-shippori), "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-mincho: var(--font-shippori), "Hiragino Mincho ProN", "Yu Mincho", serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
     --color-background: var(--background);
     --color-foreground: var(--foreground);
@@ -33,44 +41,43 @@
     --color-border: var(--border);
     --color-input: var(--input);
     --color-ring: var(--ring);
+    --color-bengara: var(--bengara);
+    --color-ink: var(--foreground);
+    --color-paper: var(--background);
 
-    --radius-sm: calc(var(--radius) * 0.5);
+    /* Near-square everywhere; rounded-full stays for true circles. */
+    --radius-sm: 1px;
     --radius-md: var(--radius);
-    --radius-lg: calc(var(--radius) * 1.25);
-    --radius-xl: calc(var(--radius) * 1.5);
-    --radius-2xl: calc(var(--radius) * 2);
+    --radius-lg: var(--radius);
+    --radius-xl: var(--radius);
+    --radius-2xl: var(--radius);
+    --radius-3xl: var(--radius);
     --radius-full: 9999px;
 }
 
 :root {
-    --background: #ffffff;
-    --foreground: #000000;
-    --card: #ffffff;
-    --card-foreground: #000000;
-    --popover: #ffffff;
-    --popover-foreground: #000000;
-    --primary: #000000;
-    --primary-foreground: #ffffff;
-    --secondary: #f5f5f5;
-    --secondary-foreground: #000000;
-    --muted: #f5f5f5;
-    --muted-foreground: #4e4e4e;
-    --accent: #f5f2ef;
-    --accent-foreground: #000000;
-    --destructive: #dc2626;
-    --border: #e5e5e5;
-    --input: #e5e5e5;
-    --ring: rgb(147 197 253 / 0.5);
-    --radius: 0.5rem;
-    --el-shadow-inset: rgba(0, 0, 0, 0.075) 0px 0px 0px 0.5px inset;
-    --el-shadow-outline:
-        rgba(0, 0, 0, 0.06) 0px 0px 0px 1px,
-        rgba(0, 0, 0, 0.04) 0px 1px 2px,
-        rgba(0, 0, 0, 0.04) 0px 2px 4px;
-    --el-shadow-card:
-        rgba(0, 0, 0, 0.4) 0px 0px 1px,
-        rgba(0, 0, 0, 0.04) 0px 4px 4px;
-    --el-shadow-warm: rgba(78, 50, 23, 0.04) 0px 6px 16px;
+    --font-body: "Zen Kaku Gothic New";
+    --font-shippori: "Shippori Mincho B1";
+    --background: #f2ece1;          /* 生成り paper */
+    --foreground: #1d1b18;          /* 墨 sumi */
+    --card: #f6f1e8;
+    --card-foreground: #1d1b18;
+    --popover: #f6f1e8;
+    --popover-foreground: #1d1b18;
+    --primary: #1d1b18;
+    --primary-foreground: #f2ece1;
+    --secondary: #eae2d3;           /* paper, one shade down */
+    --secondary-foreground: #1d1b18;
+    --muted: #eae2d3;
+    --muted-foreground: #675e53;    /* 4.9:1 on paper */
+    --accent: #eae2d3;
+    --accent-foreground: #1d1b18;
+    --bengara: #9a3b2a;             /* 弁柄 — the one accent */
+    --destructive: #9a3b2a;
+    --border: rgb(29 27 24 / 0.2);
+    --input: rgb(29 27 24 / 0.3);
+    --ring: #9a3b2a;
+    --radius: 2px;
 }
 
 @layer base {
@@ -83,7 +90,7 @@
 
     html {
         @apply font-sans antialiased;
-        font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+        font-feature-settings: "kern" 1, "palt" 1;
         text-rendering: optimizeLegibility;
         scroll-behavior: smooth;
     }
@@ -91,7 +98,7 @@
     body {
         @apply bg-background text-foreground;
         min-height: 100dvh;
-        letter-spacing: 0.16px;
+        letter-spacing: 0.01em;
     }
 
     h1,
@@ -100,18 +107,14 @@
     h4,
     h5,
     h6 {
-        font-family: Waldenburg, "Waldenburg Fallback", var(--font-display), serif;
-        font-weight: 300;
-        letter-spacing: normal;
-        font-feature-settings: "kern" 1, "liga" 1, "dlig" 1;
+        font-family: var(--font-display), var(--font-shippori), serif;
+        font-weight: 500;
+        letter-spacing: -0.005em;
     }
 
     :focus-visible {
-        @apply outline-none ring-1 ring-ring ring-offset-1 ring-offset-background;
-    }
-
-    p {
-        letter-spacing: 0.16px;
+        outline: 2px solid var(--bengara);
+        outline-offset: 3px;
     }
 
     a {
@@ -123,100 +126,95 @@
     }
 
     ::selection {
-        background-color: rgb(147 197 253 / 30%);
+        background-color: rgb(154 59 42 / 0.18);
     }
 }
 
 @layer utilities {
+    .tategaki {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+    }
+
     .prose-kyoto {
         @apply font-sans text-base text-muted-foreground;
-        line-height: 1.6;
-        letter-spacing: 0.16px;
+        line-height: 1.85;
     }
 
     .prose-kyoto p + p {
         margin-top: 1.15em;
     }
 
+    /* Hatched paper — used wherever an image is missing. */
     .img-placeholder {
-        @apply relative flex items-center justify-center overflow-hidden bg-secondary;
-        background-image: linear-gradient(
-            145deg,
-            rgba(245, 245, 245, 1) 0%,
-            rgba(245, 242, 239, 0.75) 55%,
-            rgba(255, 255, 255, 1) 100%
+        @apply relative flex items-center justify-center overflow-hidden;
+        background-color: #e6decf;
+        background-image: repeating-linear-gradient(
+            135deg,
+            rgb(29 27 24 / 0.07) 0 1px,
+            transparent 1px 9px
         );
     }
 
     .editorial-kicker {
-        @apply font-sans text-[0.75rem] uppercase text-[#777169];
-        letter-spacing: 0.14px;
+        @apply font-sans text-[0.75rem] uppercase text-bengara;
+        letter-spacing: 0.16em;
         font-weight: 500;
     }
 
     .editorial-rule {
-        @apply relative h-px w-full;
-        background: rgba(0, 0, 0, 0.05);
+        @apply relative h-px w-full bg-border;
     }
 
     .editorial-rule::after {
         content: "";
-        @apply absolute left-0 top-0 h-px w-16;
-        background: #777169;
+        @apply absolute left-0 top-0 h-px w-10 bg-foreground;
     }
 
     .editorial-standfirst {
-        @apply text-foreground;
-        font-family: Waldenburg, "Waldenburg Fallback", var(--font-display), serif;
-        font-size: clamp(2.25rem, 5vw, 3rem);
-        font-weight: 300;
-        line-height: 1.08;
-        letter-spacing: -0.96px;
+        @apply font-serif text-foreground italic;
+        font-size: clamp(1.9rem, 4vw, 2.6rem);
+        font-weight: 400;
+        line-height: 1.15;
     }
 
     .cover-frame {
-        @apply rounded-3xl bg-background;
-        box-shadow: var(--el-shadow-inset), var(--el-shadow-outline);
+        @apply border border-foreground bg-transparent;
     }
 
     .label-xs {
-        @apply font-sans text-[0.75rem] uppercase text-[#777169] select-none;
-        letter-spacing: 0.14px;
+        @apply font-sans text-[0.75rem] uppercase text-muted-foreground select-none;
+        letter-spacing: 0.14em;
         font-weight: 500;
     }
 
     .reference-shelf {
-        @apply rounded-3xl border border-border bg-secondary;
-        box-shadow: var(--el-shadow-inset);
+        @apply border-t border-foreground bg-transparent;
     }
 
     .section-paper {
-        background-color: #ffffff;
+        @apply bg-background;
     }
 
     .section-warm {
-        background-color: #f5f5f5;
+        @apply bg-secondary;
     }
 
     .section-tint {
-        background: linear-gradient(
-            135deg,
-            #ffffff 0%,
-            #f5f5f5 54%,
-            rgba(245, 242, 239, 0.82) 100%
-        );
+        @apply bg-background;
     }
 
     .section-ink {
-        background-color: #000000;
-        color: #ffffff;
+        @apply bg-foreground text-background;
+    }
+
+    .section-ink .editorial-kicker {
+        color: #e3a898;
     }
 
     .note-panel {
-        @apply rounded-3xl border px-6 py-6;
-        border-color: rgba(255, 255, 255, 0.25);
-        background-color: rgba(255, 255, 255, 0.05);
-        color: #ffffff;
+        @apply border bg-foreground px-6 py-6 text-background;
+        border-color: rgb(242 236 225 / 0.25);
     }
 
     .note-panel a,
@@ -226,48 +224,43 @@
         color: inherit;
     }
 
+    .note-panel .editorial-kicker {
+        color: #e3a898;
+    }
+
     .divider {
         @apply h-px w-full bg-border;
     }
 
-    .el-pill {
-        @apply inline-flex items-center justify-center rounded-full border font-sans transition-all;
-        font-size: 0.94rem;
-        line-height: 1.47;
-        font-weight: 500;
+    /* Hanko — the red JJ seal. */
+    .hanko {
+        @apply inline-flex shrink-0 items-center justify-center bg-bengara font-mincho text-background;
+        font-weight: 800;
+        border-radius: 2px;
     }
 
+    /* Buttons: rectangles and underlined links, never pills. */
+    .btn-ink,
     .el-pill-black {
-        @apply inline-flex items-center justify-center rounded-full border border-black bg-black font-sans text-white transition-all;
-        font-size: 0.94rem;
-        line-height: 1.47;
-        font-weight: 500;
-        padding: 0 14px;
-        box-shadow: var(--el-shadow-card);
+        @apply inline-flex min-h-11 items-center justify-center border border-foreground bg-foreground px-5 font-sans text-[0.94rem] font-medium text-background transition-colors hover:bg-bengara hover:border-bengara;
     }
 
-    .el-pill-white {
-        @apply inline-flex items-center justify-center rounded-full border border-transparent bg-white font-sans text-black transition-all;
-        font-size: 0.94rem;
-        line-height: 1.47;
-        font-weight: 500;
-        padding: 0 14px;
-        box-shadow: var(--el-shadow-card);
-    }
-
+    .btn-line,
+    .el-pill-white,
     .el-pill-warm {
-        @apply inline-flex items-center justify-center border border-transparent font-sans text-black transition-all;
-        font-size: 0.94rem;
-        line-height: 1.47;
-        font-weight: 500;
-        background: rgba(245, 242, 239, 0.8);
-        border-radius: 30px;
-        padding: 12px 20px 12px 14px;
-        box-shadow: var(--el-shadow-warm);
+        @apply inline-flex min-h-11 items-center justify-center border border-foreground px-5 font-sans text-[0.94rem] font-medium text-foreground transition-colors hover:border-bengara hover:text-bengara;
+    }
+
+    .link-ink {
+        @apply underline decoration-1 underline-offset-[6px] transition-colors hover:text-bengara;
+    }
+
+    /* Legacy class names, re-skinned so older pages follow the new system. */
+    .el-pill {
+        @apply inline-flex items-center justify-center border font-sans text-[0.94rem] font-medium transition-colors;
     }
 
     .el-surface-card {
-        @apply rounded-3xl border border-border bg-white;
-        box-shadow: var(--el-shadow-inset), var(--el-shadow-outline);
+        @apply border border-border bg-card;
     }
 }
