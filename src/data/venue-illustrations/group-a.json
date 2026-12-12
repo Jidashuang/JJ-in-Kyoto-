@@ -1,0 +1,74 @@
+{
+  "hitsuji-kyoto": {
+    "src": "/images/venue-illustrations/hitsuji-kyoto.svg",
+    "alt": "AI editorial illustration, not a photograph. Three Kyoto doughnuts on folded paper, one dark with cocoa and two sugared.",
+    "sourceUrl": "https://www.leafkyoto.net/store/230525-kyoto-hitsuji/",
+    "note": "AI editorial illustration, not a photograph. Hitsuji’s naturally leavened doughnuts, including chocolate and their sugar-dusted rings."
+  },
+  "amuca-kyoto": {
+    "src": "/images/venue-illustrations/amuca-kyoto.svg",
+    "alt": "AI editorial illustration, not a photograph. Walnut and salted caramel doughnut with a cup of coffee.",
+    "sourceUrl": "https://rurubu.jp/andmore/article/20416",
+    "note": "AI editorial illustration, not a photograph. AMUCA’s crumbly handmade walnut and salted caramel doughnut."
+  },
+  "d-and-department-kyoto": {
+    "src": "/images/venue-illustrations/d-and-department-kyoto.svg",
+    "alt": "AI editorial illustration, not a photograph. A bamboo whisk and scoop alongside a bowl of frothy matcha.",
+    "sourceUrl": "https://www.d-department.com/item/DD_TEXT_REPORT_69062.html",
+    "note": "AI editorial illustration, not a photograph. Tea tools inspired by D&DEPARTMENT KYOTO’s seasonal bamboo tea gathering."
+  },
+  "kotoka-kyoto": {
+    "src": "/images/venue-illustrations/kotoka-kyoto.svg",
+    "alt": "AI editorial illustration, not a photograph. Two skewers, each with five golden glazed mitarashi dumplings.",
+    "sourceUrl": "https://www.freelife.ne.jp/article/8210",
+    "note": "AI editorial illustration, not a photograph. Kotoka’s five-piece skewers, painted with a dark, sweet soy glaze."
+  },
+  "wife-and-husband": {
+    "src": "/images/venue-illustrations/wife-and-husband.svg",
+    "alt": "AI editorial illustration, not a photograph. A wicker coffee picnic basket by the Kamo River, with a flask, cloth and mug.",
+    "sourceUrl": "https://www.wifeandhusband.jp/picnic",
+    "note": "AI editorial illustration, not a photograph. The coffee picnic set from WIFE&HUSBAND, imagined on the riverbank."
+  },
+  "meditations-kyoto": {
+    "src": "/images/venue-illustrations/meditations-kyoto.svg",
+    "alt": "AI editorial illustration, not a photograph. A grooved vinyl LP in a graphic sleeve, with a compact cassette in front.",
+    "sourceUrl": "https://recoya.net/ja/stores/meditations/",
+    "note": "AI editorial illustration, not a photograph. Vinyl and cassette formats at Meditations. The sleeve is original artwork, not a specific release."
+  },
+  "knot-cafe": {
+    "src": "/images/venue-illustrations/knot-cafe.svg",
+    "alt": "AI editorial illustration, not a photograph. A miniature dashimaki egg sandwich and an anko butter bun, side by side.",
+    "sourceUrl": "https://tabelog.com/kyoto/A2601/A260202/26025953/",
+    "note": "AI editorial illustration, not a photograph. An archival pairing from knot café: its two small sandwiches."
+  },
+  "ichikawaya-coffee": {
+    "src": "/images/venue-illustrations/ichikawaya-coffee.svg",
+    "alt": "AI editorial illustration, not a photograph. A pair of strawberry and whipped cream fruit sandwiches on a blue-green plate.",
+    "sourceUrl": "https://www.fujingaho.jp/gourmet/sweets/a38419301/kyoto-ichikawayacoffee-211207/",
+    "note": "AI editorial illustration, not a photograph. A strawberry-season interpretation of Ichikawaya Coffee’s changing fruit sandwiches."
+  },
+  "cafe-amazon-kyoto": {
+    "src": "/images/venue-illustrations/cafe-amazon-kyoto.svg",
+    "alt": "AI editorial illustration, not a photograph. Golden Japanese toast layered with rolled egg, seaweed and shaved bonito.",
+    "sourceUrl": "https://cafe-amazon-kyoto.com/sandwich/",
+    "note": "AI editorial illustration, not a photograph. A cutaway of Kissa Amazon’s wafū toast, with dashimaki, nori and katsuobushi."
+  },
+  "nakagawa-komugiten": {
+    "src": "/images/venue-illustrations/nakagawa-komugiten.svg",
+    "alt": "AI editorial illustration, not a photograph. Two scored baguettes beside ears of wheat.",
+    "sourceUrl": "https://nakagawakomugiten.com/carte.htm",
+    "note": "AI editorial illustration, not a photograph. The baguettes at Nakagawa Komugiten are made with a high-hydration dough based on French wheat."
+  },
+  "le-petitmec-omake": {
+    "src": "/images/venue-illustrations/le-petitmec-omake.svg",
+    "alt": "AI editorial illustration, not a photograph. A cheese and sausage koppe-pan with a smaller cream bun.",
+    "sourceUrl": "https://monpul-kyoto.com/lepetitmec-omake",
+    "note": "AI editorial illustration, not a photograph. A pairing of the OMAKE counter’s soft sausage-and-cheese roll and cream bun."
+  },
+  "maruki-seipanjo": {
+    "src": "/images/venue-illustrations/maruki-seipanjo.svg",
+    "alt": "AI editorial illustration, not a photograph. A single Kyoto ham roll overflowing with fine ribbons of shredded cabbage.",
+    "sourceUrl": "https://www.digistyle-kyoto.com/magazine/17147",
+    "note": "AI editorial illustration, not a photograph. Maruki Seipanjo’s classic ham roll, with cabbage and mayonnaise in a soft bun."
+  }
+}

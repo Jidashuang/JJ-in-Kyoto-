@@ -5,16 +5,16 @@ export const realNeighborhoods: RealNeighborhood[] = [
     slug: "kawaramachi",
     name: "Kawaramachi",
     intro:
-      "This is Kyoto's warmup neighbourhood — not a destination but an entrance. Kawaramachi is where you build a feel for the city before heading anywhere else. The covered arcades, the basement kissaten, the riverside options five minutes east: all of it functions as calibration. Rokuyosha's basement is the easiest morning ritual in Kyoto — an anchor before anything else begins.",
+      "This is Kyoto's warmup neighbourhood — not a destination but an entrance. Kawaramachi is where you build a feel for the city before heading anywhere else. The covered arcades, the basement kissaten, the riverside options five minutes east: all of it functions as calibration. Start in the early afternoon, when the stairs to Rokuyosha’s basement lead to hot coffee and doughnuts.",
     hook: "Kyoto's warmup neighbourhood — start here, end up anywhere.",
     heroImage: "https://rokuyosha-coffee.com/images/works.png",
     lat: 35.0037,
     lng: 135.7683,
     tags: ["Central", "Classic", "Walkable"],
     bestFor: ["first-time Kyoto days with flexible plans"],
-    whenToGo: "weekday mornings before peak crowds",
+    whenToGo: "early afternoon during kissaten hours",
     halfDayRoute:
-      "Start at Rokuyosha basement for a proper kissaten morning, then walk the covered Teramachi arcade northward before settling into Kissa Soiree for a late afternoon drink.",
+      "Start at Rokuyosha after noon. Walk south by the canal to Kissa Soirée or Salon de Thé François.",
     anchorPlaceSlugs: ["rokuyosha-basement", "kissa-soiree", "francois-kissaten"],
     placeSlugs: ["rokuyosha-basement", "kissa-soiree", "francois-kissaten"],
     featured: true,
@@ -23,7 +23,7 @@ export const realNeighborhoods: RealNeighborhood[] = [
     slug: "teramachi",
     name: "Teramachi",
     intro:
-      "Teramachi runs north to south through central Kyoto, but north of Nijo it becomes a different street entirely. Below that line: covered arcades, souvenir shops, tourist drift. Above it: Ippodo's tea counter, old temple walls, Kyodo Gangu Hirata's folk toys — the part of the street that local people actually use. Walk in that direction.",
+      "Teramachi runs north to south through central Kyoto, but north of Nijo it becomes a different street entirely. Below that line: covered arcades, souvenir shops, tourist drift. Above it: Ippodo's tea counter and a quieter stretch of old temple walls. Walk in that direction.",
     hook: "North of Nijo it becomes a different street entirely.",
     heroImage:
       "https://www.smartcoffee.jp/wordpress/wp-content/themes/smartcoffee_official_theme/images/bg/bg_information.jpg",
@@ -33,9 +33,9 @@ export const realNeighborhoods: RealNeighborhood[] = [
     bestFor: ["wandering on foot between multiple stops"],
     whenToGo: "weekday mornings before peak crowds",
     halfDayRoute:
-      "Walk south from Imadegawa along Teramachi, stop into Ippodo for tea, then Smart Coffee for lunch before browsing the folk toy shop at Kyodo Gangu Hirata.",
-    anchorPlaceSlugs: ["ippodo-kyoto-main-store", "smart-coffee", "kyodo-gangu-hirata"],
-    placeSlugs: ["ippodo-kyoto-main-store", "smart-coffee", "kyodo-gangu-hirata"],
+      "Start with hotcakes at Smart Coffee. Follow Teramachi north past the covered arcade to Ippodo for tea.",
+    anchorPlaceSlugs: ["smart-coffee", "ippodo-kyoto-main-store"],
+    placeSlugs: ["smart-coffee", "ippodo-kyoto-main-store"],
     featured: true,
   },
   {

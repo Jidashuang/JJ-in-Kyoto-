@@ -5,7 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Analytics } from "@/components/Analytics";
 import { StructuredData } from "@/components/StructuredData";
-import { siteUrl } from "@/lib/site";
+import { siteUrl, siteIndexable } from "@/lib/site";
 import { websiteJsonLd } from "@/lib/structured-data";
 
 const siteName = "Kyoto by JJ";
@@ -63,11 +63,11 @@ export const metadata: Metadata = {
     shortcut: ["/favicon.ico"],
   },
   robots: {
-    index: true,
-    follow: true,
+    index: siteIndexable,
+    follow: siteIndexable,
     googleBot: {
-      index: true,
-      follow: true,
+      index: siteIndexable,
+      follow: siteIndexable,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -119,10 +119,11 @@ export default function RootLayout({
       className={`${inter.variable} ${displayFont.variable}`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-dvh flex-col bg-background text-foreground antialiased">
+      <body id="top" className="flex min-h-dvh flex-col bg-background text-foreground antialiased">
         <StructuredData data={websiteJsonLd()} />
+        <a className="atlas-skip" href="#main">Skip to content</a>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="main" className="flex-1">{children}</main>
         <Footer />
         <Analytics />
       </body>

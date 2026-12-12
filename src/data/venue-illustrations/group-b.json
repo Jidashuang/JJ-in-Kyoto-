@@ -1,0 +1,62 @@
+{
+  "sakai-kyoto": {
+    "src": "/images/venue-illustrations/sakai-kyoto.svg",
+    "alt": "AI editorial illustration, not a photo: Sea urchin, crab, and marbled tuna arranged on a rice bowl — Sakai, Kyoto.",
+    "sourceUrl": "https://kinabal.co.jp/gokyoto/spot/sakai/",
+    "note": "AI editorial illustration, not a photograph. Sakai’s uni and crab Gorgeous Don at Nishiki, with toro among the other toppings."
+  },
+  "okawa-kyoto": {
+    "src": "/images/venue-illustrations/okawa-kyoto.svg",
+    "alt": "AI editorial illustration, not a photo: Rice just lifted from a dark earthenware donabe, with small accompaniments — Ogawa, Kyoto.",
+    "sourceUrl": "https://fujinkoron.jp/articles/-/5904?display=full",
+    "note": "AI editorial illustration, not a photograph. The rice course at おが和 on Anenishinotoin-cho, with okazu served separately."
+  },
+  "aoi-kyoto": {
+    "src": "/images/venue-illustrations/aoi-kyoto.svg",
+    "alt": "AI editorial illustration, not a photo: Obanzai study of braised chicken with a soft egg — Aoi, Kyoto.",
+    "sourceUrl": "https://moori.musyozoku.com/post-2467/",
+    "note": "AI editorial illustration, not a photograph. Based on a dish reported at あおい in Zaimoku-cho. The listing has no address, so this is a possible match, not a verified branch."
+  },
+  "fuyoen-kyoto": {
+    "src": "/images/venue-illustrations/fuyoen-kyoto.svg",
+    "alt": "AI editorial illustration, not a photo: Basil chicken, rice, and a fried egg at the Imadegawa restaurant — Fuyoen, Imadegawa.",
+    "sourceUrl": "https://www.xn--u8j0czi0dx881addsbq6a.com/article/434653675.html",
+    "note": "AI editorial illustration, not a photograph. Inspired by the chicken basil rice documented at 今出川 芙蓉園, not the other branch in Kawaramachi."
+  },
+  "taiho-kyoto": {
+    "src": "/images/venue-illustrations/taiho-kyoto.svg",
+    "alt": "AI editorial illustration, not a photo: Soy-glazed pork heaped over golden shreds of omelette — Taiho, Nijo.",
+    "sourceUrl": "https://gcjapan-kyoto.com/taiho/",
+    "note": "AI editorial illustration, not a photograph. A Teridon Kinshi study for 中國菜 大鵬 near Nijo Station."
+  },
+  "beer-pub-takumiya": {
+    "src": "/images/venue-illustrations/beer-pub-takumiya.svg",
+    "alt": "AI editorial illustration, not a photo: Two pours of craft beer, one gold and one amber, on paper coasters — Beer Pub Takumiya, Kyoto.",
+    "sourceUrl": "https://shingosakata.com/entry/beer-pub-takumiya-kyoto/",
+    "note": "AI editorial illustration, not a photograph. Two contrasting pours inspired by the rotating craft beers at the Karasuma Oike pub."
+  },
+  "aje-matsubara": {
+    "src": "/images/venue-illustrations/aje-matsubara.svg",
+    "alt": "AI editorial illustration, not a photo: Bites of salt-seasoned hoso on a glowing grill with steel tongs — Aje Matsubara Honten.",
+    "sourceUrl": "https://aje.to/locations/mainstore.html",
+    "note": "AI editorial illustration, not a photograph. The Matsubara flagship identifies hoso shio as its signature cut."
+  },
+  "oyaji-kyoto": {
+    "src": "/images/venue-illustrations/oyaji-kyoto.svg",
+    "alt": "AI editorial illustration, not a photo: A spatula and a coil of griddle-fried noodles with chikuwa and red ginger — Oyaji, Kyoto.",
+    "sourceUrl": "https://yakitan.info/archives/oyaji",
+    "note": "AI editorial illustration, not a photograph. Drawn from an account of おやじ near Rokuharamitsu-ji. The listing lacks an address; this is a possible match, not a verified branch."
+  },
+  "kyogoku-kaneyo": {
+    "src": "/images/venue-illustrations/kyogoku-kaneyo.svg",
+    "alt": "AI editorial illustration, not a photo: A broad Kyoto-style omelette draping over grilled eel in a kinshi don — Kyogoku Kaneyo, Kyoto.",
+    "sourceUrl": "https://www.kyotokan.jp/read/read-3837/",
+    "note": "AI editorial illustration, not a photograph. An original interpretation of the oversized omelette served over eel at 京極かねよ."
+  },
+  "revolution-books-kyoto": {
+    "src": "/images/venue-illustrations/revolution-books-kyoto.svg",
+    "alt": "AI editorial illustration, not a photo: A food book left open beside a sake flask and cup — Revolution Books, Kyoto.",
+    "sourceUrl": "https://jbpress.ismedia.jp/articles/gallery/79600",
+    "note": "AI editorial illustration, not a photograph. Books and sake at the standing bar and specialist bookshop on Nishi Kiyamachi."
+  }
+}

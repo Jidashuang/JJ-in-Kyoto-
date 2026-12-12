@@ -1,125 +1,45 @@
+import "../guide-sources.css";
 import type { Metadata } from "next";
-import { Container } from "@/components/layout/Container";
-import { Heading } from "@/components/ui/Heading";
-import { TextNoteCard } from "@/components/ui/EditorialCards";
+import Image from "next/image";
+import Link from "next/link";
+import { PageTitle, SectionTitle } from "@/components/guide/Guide";
 
 export const metadata: Metadata = {
-  title: "About",
-  description:
-    "About Kyoto by JJ — a concise editorial guide built from repeated visits, careful curation, and quiet places worth returning to.",
+  title: "About the guide",
+  description: "A personal Kyoto field guide by JJ: how to choose a walk, how places are documented, and where the photographs come from.",
 };
-
-function Prose({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="max-w-2xl space-y-4 font-sans text-sm leading-relaxed text-muted-foreground">
-      {children}
-    </div>
-  );
-}
 
 export default function AboutPage() {
   return (
-    <>
-      <section className="section-paper border-b border-border py-16 md:py-24">
-        <Container>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end">
-            <div className="max-w-4xl">
-              <p className="editorial-kicker mb-4">About</p>
-              <div className="editorial-rule mb-8 max-w-56" />
-              <Heading as="h1" size="xl" font="serif" className="max-w-3xl text-balance">
-                A calm, personal Kyoto guide built from repeat visits.
-              </Heading>
-              <p className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-muted-foreground">
-                This project is intentionally selective. The point is to offer orientation and
-                curation, not a complete directory.
-              </p>
-            </div>
-
-            <TextNoteCard
-              title="Editorial principle"
-              body="If a place does not hold up across multiple visits, it usually stays out."
-              tone="ink"
-            />
+    <div className="wrap page">
+      <PageTitle label="A note from JJ" title="Leave room for Kyoto." ja="このガイドについて"
+        description="A personal guide to a city best explored one neighborhood at a time, with somewhere to stop along the way." />
+      <section className="about-spread">
+        <div className="about-copy">
+          <p className="eyebrow">01 / How to use it</p>
+          <h2>One area. A short list.</h2>
+          <p>Start with a neighborhood or a single place. The half-day walks offer an order for the stops, but they are not reservations or minute-by-minute itineraries. Save the places you like, rearrange them in My walk, and check distances before heading out.</p>
+          <div className="actions">
+            <Link className="button" href="/neighborhoods">Pick a neighborhood</Link>
+            <Link className="textlink" href="/plan">Open my walk →</Link>
           </div>
-        </Container>
+        </div>
+        <figure>
+          <div className="picture about-photo">
+            <Image src="/images/field-notes/ginkakuji-rain.jpg" alt="Rain and mist over Kyoto’s Ginkaku-ji grounds" fill sizes="(max-width: 760px) 90vw, 43vw" className="object-cover" />
+          </div>
+          <figcaption className="byline">Ginkaku-ji, Kyoto · Photograph by JJ</figcaption>
+        </figure>
       </section>
 
-      <section className="border-b border-border py-14 md:py-16">
-        <Container>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
-            <article>
-              <p className="editorial-kicker mb-3">Project story</p>
-              <Heading as="h2" size="md" font="serif" className="mb-5">
-                From private notes to a public guide
-              </Heading>
-              <Prose>
-                <p>
-                  This began as personal notes: places worth returning to, routes that worked,
-                  and details easy to forget.
-                </p>
-                <p>
-                  Over time it became a small editorial index. The aim is to stay useful,
-                  selective, and clear.
-                </p>
-              </Prose>
-            </article>
-
-            <article>
-              <p className="editorial-kicker mb-3">Curation philosophy</p>
-              <Heading as="h2" size="md" font="serif" className="mb-5">
-                Distinct, consistent, repeatable
-              </Heading>
-              <Prose>
-                <p>
-                  Inclusion is based on lived experience, not listing volume. Atmosphere,
-                  craft, and repeat value matter most.
-                </p>
-                <p>
-                  This guide prefers fewer stronger recommendations over broad coverage.
-                </p>
-              </Prose>
-            </article>
-          </div>
-        </Container>
+      <section className="about-method">
+        <SectionTitle label="02 / The fine print" title="What the guide can tell you" />
+        <div className="about-rules">
+          <article><h3>Practical details</h3><p>Addresses, opening hours and other notes come from the guide’s sources. They can change. Use the shop website or map link on each entry for the latest information.</p></article>
+          <article><h3>Real venue photography</h3><p>Images attached to a place show that venue, its grounds, or food or drink photographed there. Older photos and product views are identified when applicable. The source and reuse terms are linked in the credits.</p><Link className="textlink" href="/photo-credits">See image sources →</Link></article>
+          <article><h3>Illustrated entries</h3><p>Where a reusable photograph is unavailable, a labeled AI illustration depicts a detail from the entry. It is an interpretation, not a record of a shopfront or a reliable guide to the current layout.</p><Link className="textlink" href="/places">Search the directory →</Link></article>
+        </div>
       </section>
-
-      <section className="section-warm border-b border-border py-14 md:py-16">
-        <Container>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <article className="border border-border bg-background p-6 lg:col-span-4">
-              <p className="editorial-kicker mb-3">Source note</p>
-              <Heading as="h2" size="sm" font="serif" className="mb-4">
-                On sources and verification
-              </Heading>
-              <p className="font-sans text-sm leading-relaxed text-muted-foreground">
-                Inputs include firsthand visits, direct checks, and selected references.
-                Practical details can change quickly, so verify hours and availability.
-              </p>
-            </article>
-
-            <article className="border border-border bg-background p-6 lg:col-span-4">
-              <p className="editorial-kicker mb-3">Image note</p>
-              <Heading as="h2" size="sm" font="serif" className="mb-4">
-                Rights and attribution
-              </Heading>
-              <p className="font-sans text-sm leading-relaxed text-muted-foreground">
-                Images are original unless stated otherwise. If you hold rights and need a
-                credit/update/removal, please get in touch.
-              </p>
-            </article>
-
-            <article className="border border-border bg-background p-6 lg:col-span-4">
-              <p className="editorial-kicker mb-3">Corrections</p>
-              <Heading as="h2" size="sm" font="serif" className="mb-4">
-                Updates are welcome
-              </Heading>
-              <p className="font-sans text-sm leading-relaxed text-muted-foreground">
-                This section stays open for thoughtful corrections and practical updates.
-              </p>
-            </article>
-          </div>
-        </Container>
-      </section>
-    </>
+    </div>
   );
 }

@@ -1,0 +1,68 @@
+{
+  "lifetime-kyoto": {
+    "src": "/images/venue-illustrations/lifetime-kyoto.svg",
+    "alt": "AI editorial illustration: a blue long-spout watering can beside a potted plant for Lifetime (not a photograph).",
+    "sourceUrl": "https://lifetime-g.com/index.php?pid=21915219",
+    "note": "Original AI editorial illustration, not a photograph. A garden still life inspired by the blue Haws Langley Sprinkler in Lifetime’s catalogue."
+  },
+  "fil-kyoto": {
+    "src": "/images/venue-illustrations/fil-kyoto.svg",
+    "alt": "AI editorial illustration: indigo denim jacket with contrast topstitching on a wooden hanger for F.I.L. Kyoto (not a photograph).",
+    "sourceUrl": "https://www.visvim.tv/stockist_visvim/",
+    "note": "Original AI editorial illustration, not a photograph. A study of visvim’s denim outerwear, referencing the brand’s SS 101 jacket. Not a record of stock at this address."
+  },
+  "gojo-guesthouse-honkan": {
+    "src": "/images/venue-illustrations/gojo-guesthouse-honkan.svg",
+    "alt": "AI editorial illustration: folded futons and a cotton pillow on tatami at Gojo Guest House (not a photograph).",
+    "sourceUrl": "https://gojoshop.thebase.in/about",
+    "note": "Original AI editorial illustration, not a photograph. Futons and tatami as described by Gojo Guest House. A study of bedding rather than a reconstruction of a room."
+  },
+  "len-kyoto-kawaramachi": {
+    "src": "/images/venue-illustrations/len-kyoto-kawaramachi.svg",
+    "alt": "AI editorial illustration: morning coffee and a glass of evening craft beer at Len Kyoto Kawaramachi (not a photograph).",
+    "sourceUrl": "https://backpackersjapan.co.jp/kyotohostel/en/",
+    "note": "Original AI editorial illustration, not a photograph. Len’s own café and bar descriptions pair coffee and local craft beer; this still life is not a depiction of the lounge."
+  },
+  "shizuya-kyoto": {
+    "src": "/images/venue-illustrations/shizuya-kyoto.svg",
+    "alt": "AI editorial illustration: a glowing reading lamp over an open book and garden leaves for Shizuya Kyoto (not a photograph).",
+    "sourceUrl": "https://www.shizuya-kyoto.com/stay/",
+    "note": "Original AI editorial illustration, not a photograph. A quiet reading motif for the guesthouse’s private spaces, not an image of a specific room, fixture or view."
+  },
+  "allouneno": {
+    "src": "/images/venue-illustrations/allouneno.svg",
+    "alt": "AI editorial illustration: golden rolled dashimaki egg and chikuwa tempura over nori in the Uneno bento (not a photograph).",
+    "sourceUrl": "https://allouneno.com/products/%E3%81%86%E3%81%AD%E4%B9%83%E5%BC%81%E5%BD%93",
+    "note": "Original AI editorial illustration, not a photograph. A study of the dashimaki, chikuwa and seaweed in ALLOUNENO’s Uneno Bento."
+  },
+  "slo-kyoto": {
+    "src": "/images/venue-illustrations/slo-kyoto.svg",
+    "alt": "AI editorial illustration: a loaf of shokupan and a scored melon bun from Slō bakery (not a photograph).",
+    "sourceUrl": "https://www.leafkyoto.net/store/220905-kyoto-slo/",
+    "note": "Original AI editorial illustration, not a photograph. Shokupan and melonpan, two of the breads documented at Slō in Kyoto’s Kawaramachi neighborhood."
+  },
+  "hatsuda-kyoto-station-food": {
+    "src": "/images/venue-illustrations/hatsuda-kyoto-station-food.svg",
+    "alt": "AI editorial illustration: grilled wagyu slices over cabbage and rice in Hatsuda’s railway bento (not a photograph).",
+    "sourceUrl": "https://isetan.mistore.jp/kyoto/product/0130900000000000000003811912.html",
+    "note": "Original AI editorial illustration, not a photograph. Hatsuda’s wagyu bento is sold through JR Kyoto Isetan. The arrangement is illustrative."
+  },
+  "ogawa-udon": {
+    "src": "/images/venue-illustrations/ogawa-udon.svg",
+    "alt": "AI editorial illustration: chopsticks lifting thick udon, a study for the unverified Ogawa listing (not a photograph).",
+    "sourceUrl": "https://github.com/Jidashuang/JJ-in-Kyoto-/blob/a958387475531b5b1f9239091bebdef1c3e6c279/src/data/real-places.ts#L2071-L2077",
+    "note": "Original AI editorial illustration, not a photograph. Directory text only. The venue’s identity and address remain unverified. This is an udon motif, not an assertion about an actual menu or shop."
+  },
+  "wabiya-korekidou-station-food": {
+    "src": "/images/venue-illustrations/wabiya-korekidou-station-food.svg",
+    "alt": "AI editorial illustration: charred chicken and spicy sauce over rice for Wabiya Korekido’s Kyoto Station bento (not a photograph).",
+    "sourceUrl": "https://www.wabiya.com/product/",
+    "note": "Original AI editorial illustration, not a photograph. Inspired by the menu’s aburi-dori no umakara bento, grilled chicken thigh with a spicy sauce. Not a depiction of the packaging."
+  },
+  "hakushokuya-kyoto-station-food": {
+    "src": "/images/venue-illustrations/hakushokuya-kyoto-station-food.svg",
+    "alt": "AI editorial illustration: a furoshiki-wrapped takeaway box by a train window for an unverified Kyoto Station entry (not a photograph).",
+    "sourceUrl": "https://github.com/Jidashuang/JJ-in-Kyoto-/blob/a958387475531b5b1f9239091bebdef1c3e6c279/src/data/real-places.ts#L2107-L2114",
+    "note": "Original AI editorial illustration, not a photograph. Directory text only. The name and address of this listing remain unverified. The wrapped lunch is a departure motif, not an identified product or a shop photograph."
+  }
+}

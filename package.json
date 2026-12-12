@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint --ignore-pattern '.claude/**' --ignore-pattern '.claire/**' --ignore-pattern '.next_pre_debug_*/**'"
+    "lint": "eslint --ignore-pattern '.claude/**' --ignore-pattern '.claire/**' --ignore-pattern '.next_pre_debug_*/**'",
+    "audit:photos": "node scripts/audit-venue-photos.cjs",
+    "prebuild": "node scripts/audit-venue-coverage.cjs --index-only",
+    "predev": "node scripts/audit-venue-coverage.cjs --index-only",
+    "audit:visuals": "node scripts/audit-venue-coverage.cjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.3.0",

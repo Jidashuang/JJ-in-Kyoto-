@@ -1,0 +1,28 @@
+{
+  "inoda-coffee-main-store": [
+    {
+      "src": "/images/verified-venues/inoda-2014.jpg",
+      "width": 1800,
+      "height": 1200,
+      "alt": "Street-facing entrance of the Inoda Coffee main shop",
+      "creator": "KCyamazaki",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E3%82%A4%E3%83%8E%E3%83%80%E6%9C%AC%E5%BA%97%E5%A4%96%E8%A6%B3.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "note": "Shop exterior, 2014. Web-size copy; display may crop."
+    }
+  ],
+  "kissa-soiree": [
+    {
+      "src": "/images/verified-venues/soiree-2023.jpg",
+      "width": 1200,
+      "height": 1800,
+      "alt": "Kissa Soirée jelly punch, photographed in 2023",
+      "creator": "nagi usano",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%96%AB%E8%8C%B6%E3%82%BD%E3%83%AF%E3%83%AC_%E4%BA%AC%E9%83%BD_Kyoto_%2854756828525%29.jpg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Drink photographed at the café, June 2023. Web-size copy; no crop in the photo gallery."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "shizuya-kyoto-station-food": {
+    "src": "/images/verified-venues/shizuya-kyoto-station-food.jpg",
+    "width": 2675,
+    "height": 1783,
+    "alt": "Sizuya’s Carnet sandwich, a signature of the Kyoto Station bakery",
+    "creator": "Yasu",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sizuya_Carnet_sandwich.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "note": "Sizuya Carnet sandwich, photographed by Yasu on 31 March 2024. Original file, unchanged. The bakery lists this item at https://www.sizuya.co.jp/shop/kyotost.html; photograph of the product, not the branch."
+  },
+  "barber-higuchi": {
+    "src": "/images/verified-venues/barber-higuchi.jpg",
+    "width": 1920,
+    "height": 2400,
+    "alt": "Barber Higuchi Grooming & Spa on Gokomachi-dori in Kyoto",
+    "creator": "David Lee",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kyoto_(53854323141).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "note": "Kyoto, by David Lee, via Wikimedia Commons. Barber Higuchi storefront. Web-size version. Display may crop."
+  }
+}

@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./atlas.css";
 
 @source not "../../.claude";
 @source not "../../content";
@@ -43,24 +44,14 @@
 }
 
 :root {
-    --background: #ffffff;
-    --foreground: #000000;
-    --card: #ffffff;
-    --card-foreground: #000000;
-    --popover: #ffffff;
-    --popover-foreground: #000000;
-    --primary: #000000;
-    --primary-foreground: #ffffff;
-    --secondary: #f5f5f5;
-    --secondary-foreground: #000000;
-    --muted: #f5f5f5;
-    --muted-foreground: #4e4e4e;
-    --accent: #f5f2ef;
-    --accent-foreground: #000000;
-    --destructive: #dc2626;
-    --border: #e5e5e5;
-    --input: #e5e5e5;
-    --ring: rgb(147 197 253 / 0.5);
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --secondary: var(--muted);
+    --secondary-foreground: var(--foreground);
+    --accent-foreground: var(--foreground);
+    --destructive: #a04432;
+    --input: var(--border);
     --radius: 0.5rem;
     --el-shadow-inset: rgba(0, 0, 0, 0.075) 0px 0px 0px 0.5px inset;
     --el-shadow-outline:

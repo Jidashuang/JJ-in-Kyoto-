@@ -161,6 +161,8 @@ Before deployment, verify:
 
 ## Vercel Deployment Guide
 
+Set `NEXT_PUBLIC_SITE_URL` in the **Production** environment to the verified HTTPS origin (scheme and domain only). Until that is configured, the local preview sets `noindex` and advertises no public sitemap. Vercel Preview builds stay unindexed even when a canonical origin is supplied. Do not deploy using the example domain.
+
 ### 1) Push repository
 
 Push the project to GitHub/GitLab/Bitbucket.
@@ -215,3 +217,20 @@ After deployment, validate:
 ## License
 
 Portfolio project. All rights reserved.
+
+### Field Guide redesign
+
+The homepage leads into searchable places, neighborhoods, dedicated walking
+routes, stories, and a browser-local My walk planner. Visitors can save stops,
+reorder them, and hand their chosen route off to Google Maps. Existing place and
+article URLs remain available.
+
+Photo-backed cards use local images with credited source and license records.
+Every directory entry now has either a locally stored, source-credited photograph
+or a place-specific vector illustration labeled as AI artwork, not a photo.
+The photo filter only counts photographs. Browse /photo-credits for original
+sources and docs/photo-audit.md for remaining photographic gaps. Run
+npm run audit:visuals for full verified coverage. Hours should still be checked
+against the venue’s current information.
+
+Preview: npm run build && npm start -- --hostname 127.0.0.1 --port 3113
