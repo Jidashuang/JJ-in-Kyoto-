@@ -104,14 +104,18 @@ const bySlug = new Map(directory.map(stop=>[stop.slug,stop]));
 export function lookup(slugs: string[]) {
   return slugs.flatMap(slug=>{const item=bySlug.get(slug);return item?[item]:[]});
 }
+// In list order, each neighborhood takes the first picture that no earlier one
+// has claimed, so the Neighborhoods grid never shows the same picture twice.
+// The neighborhood's own page and share card use the same cover.
+const claimedCovers = new Set<string>();
 export const areas = neighborhoods.map(area=>{
   const walk = walks[area.slug];
   const stops = lookup(walk.stops);
   const optional = walk.option && bySlug.get(walk.option.slug);
   const choice = walk.option && optional ? {kind:walk.option.kind,stop:optional} : undefined;
   const local = directory.filter(item => item.area === area.slug);
-  const candidates = [...local,...stops];
-  const cover = candidates.find(stop=>coverPhoto(stop.slug)) ?? candidates.find(stop=>getVenueVisual(stop.slug));
+  const cover = freshCover([...local,...stops], claimedCovers);
+  if (cover) claimedCovers.add(cover.slug);
   return {...area, ...walk, stops, choice, local, cover};
 });
 export type Area = typeof areas[number];
