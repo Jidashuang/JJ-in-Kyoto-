@@ -6,6 +6,7 @@ import { getVenueVisual } from "@/lib/venue-visuals";
 import { titleCaseNeighborhood } from "@/lib/place-neighborhood";
 import type { Place } from "@/types/place";
 import type { Stop } from "@/lib/guide-format";
+import type { Feature } from "@/types/feature";
 
 const names: Record<string, string> = {
   "rokuyosha-basement": "Rokuyosha Basement", "hitsuji-kyoto": "Hitsuji", "ippodo-kyoto-main-store": "Ippodo Tea, Kyoto",
@@ -53,11 +54,14 @@ const walks: Record<string, Walk> = {
   marutamachi: { ja:"丸太町", title:"A printed afternoon", time:"Afternoon", note:"Let the bookseller choose your first read. Walk south to the gallery and compare what a single object looks like on a wall and on a page.", stops:["seikosha","gallery-kei","ippodo-kyoto-main-store"]},
   sanjo: { ja:"三条", title:"Along the old shopfronts", time:"Afternoon", note:"Leave the bridge behind for the small shops west of the river. Pass all three coffee houses on the way west along Sanjo. Look up at the second storeys and pick just one place to sit down.", stops:["rokuyosha-basement","smart-coffee","inoda-coffee-main-store"]},
   kamigamo: { ja:"上賀茂", title:"Tools in the north", time:"Afternoon", note:"Give the hardware shelves some time, then leave the quiet residential blocks for a walk towards the shrine grounds.", stops:["bolts-hardware-store"],finish:"Kamigamo Shrine"},
+  "kyoto-station": { ja:"京都駅・東寺", title:"South of the tracks", time:"Morning", note:"Leave the station by the Hachijo exit with a SIZUYA sandwich. Walk west to the toy shop in front of Toji's east gate, then into the temple grounds. On the 21st, the Kobo market is on.", stops:["shizuya-kyoto-station-food","kyodo-gangu-hirata"], finish:"Toji temple"},
   imadegawa: { ja:"今出川", title:"From lunch to the delta", time:"Lunch", note:"Start just west of Karasuma for a sit-down lunch. Follow Imadegawa east beside the palace grounds and cross the river for dango.", stops:["fuyoen-kyoto","kotoka-kyoto"]},
 };
 
 const districts: Record<string,string> = {
-  "kyodo-gangu-hirata":"toji",
+  // Outside the walk areas: placed by street address (checked on OpenStreetMap, Dec 2026).
+  "amuca-kyoto":"imadegawa", "bar-licking-chair":"kawaramachi", "mitate-kyoto":"kamigamo",
+  "kyotofu-toyouke-jaya":"kitano", "knot-cafe":"kitano", "maruki-seipanjo":"omiya",
   "funaoka-onsen":"murasakino", "sanjusangendo":"higashiyama", "kiyomizudera":"higashiyama",
   "gojo-guesthouse-honkan":"higashiyama", "shoseien":"shichijo", "cafe-amazon-kyoto":"shichijo",
   "rokkakudo":"karasuma", "nishiki-market":"nakagyo", "sakai-kyoto":"nakagyo", "gallery-kei":"teramachi",
@@ -88,6 +92,13 @@ export function stopFor(p: Place): Stop {
     category:p.category,address:p.address,hours:p.hours,tags:p.tags,topPick:p.topPick,mapsUrl:p.mapsUrl,warning:p.warning};
 }
 
+// Photos that show a shop as it no longer looks stay on the venue's own page,
+// where they are dated, and are never used as a cover.
+const outdated = new Set(["izuju"]);
+export function coverPhoto(slug: string) {
+  return outdated.has(slug) ? undefined : getVenuePhoto(slug);
+}
+
 export const directory = selectPlacesForSurface(places,"all_places").map(stopFor);
 const bySlug = new Map(directory.map(stop=>[stop.slug,stop]));
 export function lookup(slugs: string[]) {
@@ -100,7 +111,7 @@ export const areas = neighborhoods.map(area=>{
   const choice = walk.option && optional ? {kind:walk.option.kind,stop:optional} : undefined;
   const local = directory.filter(item => item.area === area.slug);
   const candidates = [...local,...stops];
-  const cover = candidates.find(stop=>getVenuePhoto(stop.slug)) ?? candidates.find(stop=>getVenueVisual(stop.slug));
+  const cover = candidates.find(stop=>coverPhoto(stop.slug)) ?? candidates.find(stop=>getVenueVisual(stop.slug));
   return {...area, ...walk, stops, choice, local, cover};
 });
 export type Area = typeof areas[number];
@@ -110,3 +121,29 @@ export function walkFor(stop: Stop) {
 export function photoFirst(stops:Stop[]) {
   return [...stops].sort((a,b)=>Number(!!getVenuePhoto(b.slug))-Number(!!getVenuePhoto(a.slug)));
 }
+
+export function storyStops(story:Feature){
+  const stops=lookup(story.placeSlugs);
+  // Pick by subject, not just the first image: the Kobo market photo shows
+  // an oden stall, whereas this essay discusses the potter’s workroom.
+  if(story.slug==="slow-hands"){
+    const room=places.find(p=>p.slug==="kawai-kanjiro-memorial-museum"&&getVenuePhoto(p.slug));
+    return {stops,cover:room?{...stopFor(room),name:"Kawai Kanjiro’s workroom · 2009"}:undefined};
+  }
+  return {stops,cover:stops.find(s=>coverPhoto(s.slug))??stops.find(s=>getVenueVisual(s.slug))}
+}
+/** The first picture among `candidates` not already on the page, photographs before illustrations. */
+export function freshCover(candidates:Stop[],used:Set<string>){
+  const fresh=candidates.filter(s=>!used.has(s.slug));
+  return fresh.find(s=>coverPhoto(s.slug))??fresh.find(s=>getVenueVisual(s.slug));
+}
+/** A story's usual cover, or its next picture when that one is already on the page. */
+export function storyCover(story:Feature,used:Set<string>){
+  const {stops,cover}=storyStops(story);
+  return cover&&!used.has(cover.slug)?cover:freshCover(stops,used);
+}
+/** Two-character print labels for each story, used on covers and share cards. */
+export const printLabels:Record<string,string>={
+  "the-basement-hours":"喫茶", "along-the-river":"川辺", "slow-hands":"工芸",
+  "reading-rooms":"本棚", "counters-unchanged":"食堂", "low-lanterns":"夜道", "steam-and-soap":"銭湯"
+};

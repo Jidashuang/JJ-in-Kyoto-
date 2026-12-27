@@ -7,14 +7,10 @@ import {VenuePhoto} from "@/components/media/VenuePhoto";
 import {getVenuePhoto,photoPresentation} from "@/lib/venue-photos";
 import {folio} from "@/lib/guide-format";
 
-const plates=[
-  {slug:"",title:"Ginkaku-ji in the rain",ja:"銀閣寺",href:"/about"},
-  {slug:"rokuyosha-basement",title:"Rokuyosha Basement",ja:"六曜社 地下店",href:"/places/rokuyosha-basement"},
-  {slug:"shoseien",title:"Shosei-en Garden",ja:"渉成園",href:"/places/shoseien"},
-  {slug:"funaoka-onsen",title:"Funaoka Onsen",ja:"船岡温泉",href:"/places/funaoka-onsen"},
-].filter(p=>!p.slug||getVenuePhoto(p.slug));
+/** One cover photograph. An empty slug is JJ's own photograph of Ginkaku-ji. */
+export type Plate={slug:string;title:string;ja:string;href:string};
 
-export function Cover(){
+export function Cover({plates,issue}:{plates:Plate[];issue:{label:string;ja:string}}){
   const [page,set]=useState(0);
   const plate=plates[page];
   const captureYear=plate.slug?photoPresentation(plate.slug).year:undefined;
@@ -25,10 +21,10 @@ export function Cover(){
     </div>
     <div className="wrap cover-inner">
       <div className="cover-title">
-        <p className="eyebrow">A personal city guide <span lang="ja">京都案内</span></p>
+        <p className="eyebrow">{issue.label} <span lang="ja">{issue.ja}</span></p>
         <h1>Kyoto, <em>slowly.</em></h1>
         <p>Old coffee rooms, independent shops and half-day walks through the city I call home.</p>
-        <div className="actions"><Link href="/places" className="button light">Explore places <ArrowRight size={17}/></Link><Link className="textlink" href="/map">Pick a walk <ArrowUpRight size={16}/></Link></div>
+        <div className="actions"><Link href="/places" className="button light">Explore places <ArrowRight size={17}/></Link><Link className="textlink" href="/neighborhoods">Pick a walk <ArrowUpRight size={16}/></Link></div>
       </div>
       <div className="cover-bottom">
         <div className="plate-credit" aria-live="polite">

@@ -21,7 +21,7 @@ export const realFeatures: RealFeature[] = [
     intro:
       "Borrowed time in rooms that stopped at 1950 and never restarted the clock.",
     body:
-      "Kissaten is not a café genre — it is a way a room holds time. Kyoto kept the form when most other cities let it go, and the six rooms here are where that grammar is still intact: the stairs down to a basement at Rokuyosha, the silver coffee pots and white china at Inoda, the cool-blue spell of Soiree, the salon ceiling at Francois that has been in continuous performance since 1934, the morning hotcake at Smart from 1932, the long communal table at Kiridoshi Shinshindo where the silence holds even when the door opens. Read the collection as a single argument about pacing — none of these rooms reward a quick coffee. Sit through one drink. Order a doughnut you don't need. Let the regulars be regulars. The whole proposition is that an hour at a counter is not time wasted but time differently shaped.",
+      "Kissaten is not a café genre — it is a way a room holds time. Kyoto kept the form when most other cities let it go, and the five rooms here are where that grammar is still intact: the stairs down to a basement at Rokuyosha, the silver coffee pots and white china at Inoda, the cool-blue spell of Soiree, the salon ceiling at Francois that has been in continuous performance since 1934, and the morning hotcake at Smart from 1932. Read the collection as a single argument about pacing — none of these rooms reward a quick coffee. Sit through one drink. Order a doughnut you don't need. Let the regulars be regulars. The whole proposition is that an hour at a counter is not time wasted but time differently shaped.",
     coverImage: "/images/features/the-basement-hours.jpg",
     kind: "collection",
     tags: ["Kissaten", "Coffee", "Dim Light"],
@@ -31,7 +31,6 @@ export const realFeatures: RealFeature[] = [
       "inoda-coffee-main-store",
       "kissa-soiree",
       "francois-kissaten",
-      "kiridoshi-shinshindo",
     ],
   },
   {

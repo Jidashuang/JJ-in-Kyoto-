@@ -23,6 +23,13 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  // The half-day walks now live on their neighborhood pages (December 2026).
+  async redirects() {
+    return [
+      { source: "/map", destination: "/neighborhoods", permanent: true },
+      { source: "/map/:slug", destination: "/neighborhoods/:slug", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

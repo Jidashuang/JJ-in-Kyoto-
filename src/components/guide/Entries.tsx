@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {ArrowUpRight} from "lucide-react";
-import {IllustrationLabel, VenueVisual} from "@/components/media/VenueVisual";
+import {VenueVisual} from "@/components/media/VenueVisual";
 import {getVenueVisual} from "@/lib/venue-visuals";
 import {isReference, kind, type Stop} from "@/lib/guide-format";
 import {Save} from "./Planner";
@@ -18,7 +18,7 @@ export function Entry({stop:s, row=false}:{stop:Stop;row?:boolean}){
       <div className="entry-copy">
         <p className="eyebrow">{isReference(s)?"Reference only":kind(s)} <span>·</span> {s.areaName}</p>
         <h3>{s.name}</h3><JapaneseName s={s}/>
-        <div className="entry-note">{s.warning&&<p className="venue-warning">{s.warning}</p>}<p className="caption">{s.caption}</p></div>{row&&<IllustrationLabel slug={s.slug}/>}
+        <div className="entry-note">{s.warning&&<p className="venue-warning">{s.warning}</p>}<p className="caption">{s.caption}</p></div>
       </div>
       {!row&&<ArrowUpRight className="angle" size={19}/>}
     </Link>

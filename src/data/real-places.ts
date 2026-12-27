@@ -60,6 +60,8 @@ export const realPlaces: RealPlace[] = [
     title: "Amuca",
     category: ["Cafe"],
     tags: ["Quiet"],
+    // From the Tabelog and rurubu listings; not confirmed on the shop's own pages.
+    address: "京都市上京区上立売通室町西入上立売町27 1F",
     website: "https://www.facebook.com/profile.php/?id=100057207590478",
     mapsUrl: "https://maps.google.com/?q=Amuca+Kyoto",
     excerpt:
@@ -716,7 +718,8 @@ export const realPlaces: RealPlace[] = [
     featured: true,
     topPick: false,
     sourceFeature: "Japanese Food",
-    displayTierOverride: "minimal",
+    // Hidden until the venue and address are verified (see warning).
+    displayTierOverride: "hidden",
   },
   {
     slug: "deai-jaya-osen",
@@ -1124,7 +1127,8 @@ export const realPlaces: RealPlace[] = [
     featured: true,
     topPick: false,
     sourceFeature: "Casual Dining",
-    displayTierOverride: "minimal",
+    // Hidden until the venue and address are verified (see warning).
+    displayTierOverride: "hidden",
   },
 
   {
@@ -2085,7 +2089,8 @@ export const realPlaces: RealPlace[] = [
     featured: true,
     topPick: false,
     sourceFeature: "Udon",
-    displayTierOverride: "minimal",
+    // Hidden until the venue and address are verified (see warning).
+    displayTierOverride: "hidden",
   },
   {
     slug: "hinode-udon",
@@ -2122,7 +2127,8 @@ export const realPlaces: RealPlace[] = [
     featured: true,
     topPick: false,
     sourceFeature: "Station Food",
-    displayTierOverride: "minimal",
+    // Hidden until the venue and address are verified (see warning).
+    displayTierOverride: "hidden",
   },
   {
     slug: "funaoka-onsen",

@@ -1,5 +1,5 @@
 import Link from "next/link";
-export const nav=[["/places","Places"],["/neighborhoods","Neighborhoods"],["/map","Half-day walks"],["/features","Stories"],["/about","About"]];
+export const nav=[["/places","Places"],["/neighborhoods","Neighborhoods"],["/features","Stories"],["/about","About"]];
 export function Masthead(){
   return <Link className="brand" href="/" aria-label="Kyoto by JJ home">
     <svg aria-hidden="true" viewBox="0 0 40 40" width="35" height="35" fill="none">

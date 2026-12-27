@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { pageMetadata } from "@/lib/page-metadata";
 import { VenuePhotoCredit } from "@/components/media/VenuePhoto";
 import type {Metadata} from "next";
 import Link from "next/link";
@@ -7,9 +8,9 @@ import {ArrowUpRight,MapPin} from "lucide-react";
 import {places} from "@/data/places";
 import {features} from "@/data/features";
 import {areas,directory,photoFirst,stopFor,walkFor} from "@/lib/field-guide";
-import {isReference,kind,locationLink} from "@/lib/guide-format";
+import {isReference,kind,locationLink,titleFit} from "@/lib/guide-format";
 import {getVenueVisual} from "@/lib/venue-visuals";
-import {getVenuePhoto,getExtraVenuePhotos,photoPresentation} from "@/lib/venue-photos";
+import {getVenuePhoto,getExtraVenuePhotos} from "@/lib/venue-photos";
 import {Trail,Photo,SectionTitle,WalkBand} from "@/components/guide/Guide";
 import {Entries,JapaneseName} from "@/components/guide/Entries";
 import {Save} from "@/components/guide/Planner";
@@ -21,7 +22,8 @@ type Props={params:Promise<{slug:string}>};
 export function generateStaticParams(){return places.map(({slug})=>({slug}))}
 export async function generateMetadata({params}:Props):Promise<Metadata>{
   const {slug}=await params,p=places.find(p=>p.slug===slug);
-  return p?{title:stopFor(p).name,description:p.excerpt,alternates:{canonical:"/places/"+slug},robots:siteIndexable?{index:p.displayTier!=="hidden"}:{index:false,follow:false}}:{};
+  const stop=p&&stopFor(p);
+  return p&&stop?{...pageMetadata({title:stop.name,description:p.excerpt,shareDescription:stop.caption,path:"/places/"+slug,ownImage:true}),robots:siteIndexable?{index:p.displayTier!=="hidden"}:{index:false,follow:false}}:{};
 }
 export default async function Venue({params}:Props){
   const {slug}=await params,p=places.find(p=>p.slug===slug);
@@ -33,18 +35,21 @@ export default async function Venue({params}:Props){
   const same=photoFirst(directory.filter(d=>d.slug!==slug&&!isReference(d)&&d.category.some(c=>stop.category.includes(c))&&getVenueVisual(d.slug))).slice(0,3);
   const details=[["Price",p.price||p.priceBand],["Reservations",p.reservation],["When to go",p.visitTime],["Allow",p.stayLength]].filter(([,value])=>value);
   const essentials=[["Hours / closures",p.hours],["Address",p.address]].filter(([,value])=>value);
-  const photoLabel=photo?photoPresentation(slug).label:undefined;
   const body=[p.body,p.sensory,p.curatorNote].filter(note=>note&&note!==stop.caption&&!note.startsWith("This entry collects"));
   return <article className="wrap page">
     <StructuredData data={breadcrumbJsonLd([{name:"Home",url:"/"},{name:"Places",url:"/places"},{name:stop.name,url:"/places/"+slug}])}/>
     <StructuredData data={placeJsonLd({...p,titleEn:stop.name,heroImage:photo?.src||""})}/>
     <Trail href="/places" label="Places">{area?<Link href={"/neighborhoods/"+area.slug}>{area.name}</Link>:stop.areaName}</Trail>
     <header className={"spread place-head"+(visual?"":" no-photo")}>
-      <div>
+      <div className="place-title">
         <p className="eyebrow seal">{archive?"Archive entry":isReference(stop)?"Reference only":kind(stop)} · {stop.areaName}</p>
-        <h1>{stop.name}</h1><JapaneseName s={stop}/>
+        <h1 className={titleFit(stop.name)}>{stop.name}</h1><JapaneseName s={stop}/>
         {p.warning&&<p className="venue-warning">{p.warning}</p>}
         <p className="standfirst">{stop.caption}</p>
+      </div>
+      {visual?<div className="place-photo"><Photo stop={stop} link={false}/></div>:<div className="desk place-photo">
+        {!isReference(stop)&&<p className="byline">Text entry · For current photos, see the <a target="_blank" rel="noreferrer" href={locationLink(stop)}>map listing ↗</a>.</p>}</div>}
+      <div className="place-visit">
         {(essentials.length>0||p.website||!isReference(stop))&&<div className="visit-essential">
           <Visit/>
         </div>}
@@ -53,8 +58,6 @@ export default async function Venue({params}:Props){
           {!archive&&<Save slug={slug} name={stop.name} full/>}
         </div>}
       </div>
-      {visual?<div><Photo stop={stop} link={false}/>{photoLabel&&<p className="place-photo-date">Photo: {photoLabel}</p>}</div>:<div className="desk">
-        {!isReference(stop)&&<p className="byline">Text entry · For current photos, see the <a target="_blank" rel="noreferrer" href={locationLink(stop)}>map listing ↗</a>.</p>}</div>}
     </header>
     {extras.length>0&&<section className="chapter">
       <SectionTitle label="Photo notes" title="Another view" />
@@ -76,7 +79,7 @@ export default async function Venue({params}:Props){
         {story&&<Link className="textlink" href={"/features/"+story.slug}>Read: {story.title}<ArrowUpRight size={15}/></Link>}
       </aside>
     </section>}
-    {walk?<WalkBand area={walk}/>:<Link className="next" href="/map"><span className="eyebrow">Keep exploring</span><h2>Choose a half-day walk →</h2></Link>}
+    {walk?<WalkBand area={walk}/>:<Link className="next" href="/neighborhoods"><span className="eyebrow">Keep exploring</span><h2>Choose a neighborhood walk →</h2></Link>}
     {same.length>0&&<section className="chapter"><SectionTitle label="From the directory" title="More like this" href={"/places?category="+encodeURIComponent(stop.category[0])} action="Search the directory"/><Entries items={same}/></section>}
   </article>;
 

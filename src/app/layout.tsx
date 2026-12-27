@@ -7,10 +7,8 @@ import { Analytics } from "@/components/Analytics";
 import { StructuredData } from "@/components/StructuredData";
 import { siteUrl, siteIndexable } from "@/lib/site";
 import { websiteJsonLd } from "@/lib/structured-data";
+import { defaultShareImage, siteDescription, siteName } from "@/lib/page-metadata";
 
-const siteName = "Kyoto by JJ";
-const siteDescription =
-  "An edited guide to Kyoto's quieter places — coffee, books, old shops, and rooms worth lingering in.";
 
 /* ─── Fonts ──────────────────────────────────────────────────────────────── */
 
@@ -73,28 +71,18 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  // Pages set their own openGraph with pageMetadata(); this covers the home page.
   openGraph: {
     title: siteName,
     description: siteDescription,
-    url: siteUrl,
+    url: "/",
     siteName,
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: `${siteName} Open Graph image`,
-      },
-    ],
+    images: [defaultShareImage],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: siteName,
-    description: siteDescription,
-    images: ["/og-image.png"],
-  },
+  // Title, description and image are filled from each page's openGraph.
+  twitter: { card: "summary_large_image" },
   // Site-verification meta tags — populated from env so secrets stay out of
   // the repo. Each one is rendered only when its env var is set.
   verification: {

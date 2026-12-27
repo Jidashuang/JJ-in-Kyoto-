@@ -1,13 +1,15 @@
 import "../guide-sources.css";
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { PageTitle, SectionTitle } from "@/components/guide/Guide";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About the guide",
   description: "A personal Kyoto field guide by JJ: how to choose a walk, how places are documented, and where the photographs come from.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

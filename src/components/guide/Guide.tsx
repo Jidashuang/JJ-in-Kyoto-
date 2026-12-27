@@ -1,11 +1,9 @@
 import Link from "next/link";
 import {ArrowRight, ArrowUpRight} from "lucide-react";
-import {IllustrationLabel, VenueVisual, VenueVisualCredit} from "@/components/media/VenueVisual";
-import {getVenueVisual} from "@/lib/venue-visuals";
+import {VenueVisual, VenueVisualCredit} from "@/components/media/VenueVisual";
 import {getVenuePhoto} from "@/lib/venue-photos";
 import {countLabel,folio,type Stop} from "@/lib/guide-format";
-import {lookup,stopFor,type Area} from "@/lib/field-guide";
-import {places} from "@/data/places";
+import {printLabels,storyStops,type Area} from "@/lib/field-guide";
 import type {Feature} from "@/types/feature";
 
 export function PageTitle({label,title,description,ja}:{label:string;title:string;description:string;ja?:string}){
@@ -51,9 +49,9 @@ export function Districts({items}:{items:Area[]}){
   return <div className="gallery district-grid">{items.map((a,i)=>
     <Link key={a.slug} href={"/neighborhoods/"+a.slug} className="district">
       <div className="picture">
-        {a.cover?<VenueVisual slug={a.cover.slug}/>:<BlockPrint index={i} ja={a.ja}/>}
+        {/* The first row starts loading at once; photos show a blurred preview meanwhile. */}
+        {a.cover?<VenueVisual slug={a.cover.slug} eager={i<3} sizes="(max-width: 650px) 94vw, (max-width: 950px) 44vw, 30vw"/>:<BlockPrint index={i} ja={a.ja}/>}
         {a.cover&&<span className="tag" lang="ja">{a.ja}</span>}
-        {a.cover?.slug==="izuju"&&<span className="historical">Archive · 2008</span>}
       </div>
       <div className="district-copy"><div><p className="eyebrow">{a.time} · {countLabel(a.stops.length,"stop")}{a.choice?.kind==="extend"?" + 1 optional":a.choice?" · Choose a finish":""}</p>
       <h3>{a.name}</h3><p>{a.title}</p></div><ArrowUpRight size={20}/></div>
@@ -64,7 +62,7 @@ export function WalkBand({area}:{area:Area}){
   return <section className="walk-band">
     <div><p className="eyebrow">Half-day walk · {area.name}</p><h2>{area.title}</h2>
       <p>{area.note}</p>
-      <Link href={"/map/"+area.slug} className="button light">See the walk <ArrowRight size={17}/></Link>
+      <Link href={"/neighborhoods/"+area.slug+"#walk"} className="button light">See the walk <ArrowRight size={17}/></Link>
     </div>
     <ol>{area.stops.map((s,i)=><li key={s.slug}>
       <Link href={"/places/"+s.slug}><span className="index">{folio(i+1)}</span>{s.name}<ArrowUpRight size={16}/></Link>
@@ -73,27 +71,15 @@ export function WalkBand({area}:{area:Area}){
     </ol>
   </section>
 }
-export function storyStops(story:Feature){
-  const stops=lookup(story.placeSlugs);
-  // Pick by subject, not just the first image: the Kobo market photo shows
-  // an oden stall, whereas this essay discusses the potter’s workroom.
-  if(story.slug==="slow-hands"){
-    const room=places.find(p=>p.slug==="kawai-kanjiro-memorial-museum"&&getVenuePhoto(p.slug));
-    return {stops,cover:room?{...stopFor(room),name:"Kawai Kanjiro’s workroom · 2009"}:undefined};
-  }
-  return {stops,cover:stops.find(s=>getVenuePhoto(s.slug))??stops.find(s=>getVenueVisual(s.slug))}
-}
-const printLabels:Record<string,string>={
-  "the-basement-hours":"喫茶", "along-the-river":"川辺", "slow-hands":"工芸",
-  "reading-rooms":"本棚", "counters-unchanged":"食堂", "low-lanterns":"夜道", "steam-and-soap":"銭湯"
-};
-export function StoryList({items}:{items:Feature[]}){
+/** `covers` overrides a story's usual cover by slug; undefined there means the woodcut. */
+export function StoryList({items,covers}:{items:Feature[];covers?:Record<string,Stop|undefined>}){
   return <div className="story-list">{items.map((story,i)=>{
-    const {stops,cover}=storyStops(story);
+    const {stops,cover:own}=storyStops(story);
+    const cover=covers&&story.slug in covers?covers[story.slug]:own;
     return <Link className="story" href={"/features/"+story.slug} key={story.slug}>
       <span className="index">{folio(i+1)}</span>
       <div className="picture">{cover?<VenueVisual slug={cover.slug} compact sizes="220px"/>:<BlockPrint index={i} ja={printLabels[story.slug]??"京都"}/>}</div>
-      <div><p className="eyebrow">{countLabel(stops.length)}</p><h3>{story.title}</h3><p className="caption">{story.intro}</p>{cover&&<IllustrationLabel slug={cover.slug}/>}</div>
+      <div><p className="eyebrow">{countLabel(stops.length)}</p><h3>{story.title}</h3><p className="caption">{story.intro}</p></div>
       <ArrowUpRight size={23}/>
     </Link>
   })}</div>
