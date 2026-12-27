@@ -3,7 +3,6 @@ import {useSearchParams} from "next/navigation";
 import {useMemo, useState, useEffect} from "react";
 import {Search, SlidersHorizontal, X} from "lucide-react";
 import {PLACE_INTENT_GROUPS} from "@/data/place-taxonomy";
-import {getVenueVisual} from "@/lib/venue-visuals";
 import {countLabel,type Stop} from "@/lib/guide-format";
 import {placeMatcher} from "@/lib/place-search";
 import {Entries} from "@/components/guide/Entries";
@@ -16,9 +15,8 @@ export default function PlacesClientPage({places}:{places:Stop[]}){
   if(initial!==q){setInitial(q);setInput(q)}
   const category=params.get("category")||"",area=params.get("area")||"",tag=params.get("tag")||"";
   const intent=PLACE_INTENT_GROUPS.find(i=>i.id===params.get("intent"));
-  const photoOnly=params.get("photos")==="1", list=params.get("view")==="list";
-  const artOnly=!photoOnly&&params.get("illustrations")==="1";
-  const active=!!(input||category||area||tag||intent||photoOnly||artOnly);
+  const list=params.get("view")==="list";
+  const active=!!(input||category||area||tag||intent);
   const [extra,setExtra]=useState(!!(category||area||tag));
 
   useEffect(()=>{
@@ -38,8 +36,6 @@ export default function PlacesClientPage({places}:{places:Stop[]}){
   const matches=placeMatcher(input);
   const results=places.filter(s=>
     (!category||s.category.some(c=>c===category))&&(!area||s.area===area)&&(!tag||s.tags.some(t=>t===tag))&&
-    (!photoOnly||getVenueVisual(s.slug)?.kind==="photo")&&
-    (!artOnly||getVenueVisual(s.slug)?.kind==="illustration")&&
     (!intent||(intent.topPick&&s.topPick)||intent.categories?.some(c=>s.category.includes(c))||intent.tags?.some(t=>s.tags.includes(t)))&&
     matches(s)
   );
@@ -66,10 +62,6 @@ export default function PlacesClientPage({places}:{places:Stop[]}){
     <div className="result-bar">
       <strong aria-live="polite">{countLabel(results.length)}</strong>
       {active&&<button onClick={clear}><X size={14}/>Reset</button>}
-      <div className="media-options" role="group" aria-label="Image type">
-        <label><input type="checkbox" checked={photoOnly} onChange={()=>update({photos:photoOnly?"":"1",illustrations:""})}/>With photos</label>
-        <label><input type="checkbox" checked={artOnly} onChange={()=>update({illustrations:artOnly?"":"1",photos:""})}/>AI illustrations</label>
-      </div>
       <button aria-pressed={list} onClick={()=>update({view:list?"":"list"})}>{list?"Show gallery":"List view"}</button>
     </div>
     {results.length?<Entries items={results} compact={list}/>:<div className="empty"><h2>No places match.</h2>

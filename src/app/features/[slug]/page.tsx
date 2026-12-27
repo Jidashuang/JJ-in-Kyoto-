@@ -1,12 +1,13 @@
 import type {Metadata} from "next";
+import { pageMetadata } from "@/lib/page-metadata";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {features} from "@/data/features";
 import {places} from "@/data/places";
-import {walkFor} from "@/lib/field-guide";
+import {storyStops,walkFor} from "@/lib/field-guide";
 import {countLabel} from "@/lib/guide-format";
 import {getVenuePhoto} from "@/lib/venue-photos";
-import {Trail,Photo,SectionTitle,storyStops,WalkBand} from "@/components/guide/Guide";
+import {Trail,Photo,SectionTitle,WalkBand} from "@/components/guide/Guide";
 import {Entries} from "@/components/guide/Entries";
 import {StructuredData} from "@/components/StructuredData";
 import {breadcrumbJsonLd,featureJsonLd} from "@/lib/structured-data";
@@ -14,7 +15,7 @@ type Props={params:Promise<{slug:string}>};
 export function generateStaticParams(){return features.map(({slug})=>({slug}))}
 export async function generateMetadata({params}:Props):Promise<Metadata>{
   const {slug}=await params,f=features.find(f=>f.slug===slug);
-  return f?{title:f.title,description:f.intro,alternates:{canonical:"/features/"+slug}}:{};
+  return f?pageMetadata({title:f.title,description:f.intro,path:"/features/"+slug,ownImage:true,type:"article"}):{};
 }
 export default async function Story({params}:Props){
   const {slug}=await params,f=features.find(f=>f.slug===slug);

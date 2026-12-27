@@ -5,8 +5,8 @@ export const realNeighborhoods: RealNeighborhood[] = [
     slug: "kawaramachi",
     name: "Kawaramachi",
     intro:
-      "This is Kyoto's warmup neighbourhood — not a destination but an entrance. Kawaramachi is where you build a feel for the city before heading anywhere else. The covered arcades, the basement kissaten, the riverside options five minutes east: all of it functions as calibration. Start in the early afternoon, when the stairs to Rokuyosha’s basement lead to hot coffee and doughnuts.",
-    hook: "Kyoto's warmup neighbourhood — start here, end up anywhere.",
+      "This is Kyoto's warmup neighborhood — not a destination but an entrance. Kawaramachi is where you build a feel for the city before heading anywhere else. The covered arcades, the basement kissaten, the riverside options five minutes east: all of it functions as calibration. Start in the early afternoon, when the stairs to Rokuyosha’s basement lead to hot coffee and doughnuts.",
+    hook: "Kyoto's warmup neighborhood — start here, end up anywhere.",
     heroImage: "https://rokuyosha-coffee.com/images/works.png",
     lat: 35.0037,
     lng: 135.7683,
@@ -42,7 +42,7 @@ export const realNeighborhoods: RealNeighborhood[] = [
     slug: "karasuma",
     name: "Karasuma",
     intro:
-      "Karasuma is Kyoto's widest modern axis — and also the street where D&DEPARTMENT occupies the grounds of an active Buddhist temple. That combination is the neighbourhood's character: contemporary design thinking housed inside centuries-old religious architecture. The container is old; the contents are now.",
+      "Karasuma is Kyoto's widest modern axis — and also the street where D&DEPARTMENT occupies the grounds of an active Buddhist temple. That combination is the neighborhood's character: contemporary design thinking housed inside centuries-old religious architecture. The container is old; the contents are now.",
     hook: "Contemporary design living inside active devotional architecture.",
     heroImage:
       "https://www.d-department.com/client_info/D_DEPARTMENT/view/userweb/images/store/img_kyoto.jpg?timestamp=1753341081788",
@@ -62,7 +62,7 @@ export const realNeighborhoods: RealNeighborhood[] = [
     name: "Demachiyanagi",
     intro:
       "On Saturday mornings, Demachiyanagi is Kyoto with no agenda. People buy bread from Nakagawa Komugiten and take it to the riverbank. The Kamo splits here and there are benches. WIFE&HUSBAND makes coffee worth lingering over. None of it requires a plan — and that is precisely the point.",
-    hook: "Kyoto's Saturday-morning neighbourhood — bread, river, no agenda.",
+    hook: "Kyoto's Saturday-morning neighborhood — bread, river, no agenda.",
     heroImage:
       "https://static.wixstatic.com/media/e6c411_cf71cbd77b934ee4880df88c7736cb00.png/v1/fit/w_2500,h_1330,al_c/e6c411_cf71cbd77b934ee4880df88c7736cb00.png",
     lat: 35.0271,
@@ -80,7 +80,7 @@ export const realNeighborhoods: RealNeighborhood[] = [
     slug: "gion",
     name: "Gion",
     intro:
-      "Find the lantern on Hanamikoji, photograph it, and then look somewhere else. Gion's real inventory is in the side streets: old pressed-sushi counters, small bars lit from inside old wooden buildings, lanes north and south of the tourist drag that still function as a neighbourhood. The main street is a set; the streets beside it are actual Gion.",
+      "Find the lantern on Hanamikoji, photograph it, and then look somewhere else. Gion's real inventory is in the side streets: old pressed-sushi counters, small bars lit from inside old wooden buildings, lanes north and south of the tourist drag that still function as a neighborhood. The main street is a set; the streets beside it are actual Gion.",
     hook: "Find the lantern. Then look away from it.",
     heroImage: "https://www.kyotokan.jp/wp-content/uploads/2021/07/20210810-756A4639-850x567.jpg",
     lat: 35.0036,
@@ -98,7 +98,7 @@ export const realNeighborhoods: RealNeighborhood[] = [
     slug: "higashiyama",
     name: "Higashiyama",
     intro:
-      "Higashiyama at 7am is a different place than Higashiyama at 11am. At 7: empty stone paths, temple bells, fog in the eastern hills, a few cafés already open. At 11: tour groups, crowd management, photographs from every angle. The neighbourhood is not different — the time is. Go early. The whole experience depends on it.",
+      "Higashiyama at 7am is a different place than Higashiyama at 11am. At 7: empty stone paths, temple bells, fog in the eastern hills, a few cafés already open. At 11: tour groups, crowd management, photographs from every angle. The neighborhood is not different — the time is. Go early. The whole experience depends on it.",
     hook: "Empty at 7am. A different planet by 11.",
     heroImage:
       "https://base-ec2.akamaized.net/images/user/template/ichikawaya/image-Slide1_5d8471d7ce14a.jpg",
@@ -153,7 +153,7 @@ export const realNeighborhoods: RealNeighborhood[] = [
     slug: "murasakino",
     name: "Murasakino",
     intro:
-      "North of the tourist grid, Murasakino is what Kyoto looks like when it stops performing. Residential streets, quiet intersections, a rhythm shaped by commuters and schoolkids rather than itineraries. Kamisoe is the reason to make the trip: a studio-shop making karakami paper by hand. The surrounding neighbourhood is the reward for arriving by bus rather than taxi.",
+      "North of the tourist grid, Murasakino is what Kyoto looks like when it stops performing. Residential streets, quiet intersections, a rhythm shaped by commuters and schoolkids rather than itineraries. Kamisoe is the reason to make the trip: a studio-shop making karakami paper by hand. The surrounding neighborhood is the reward for arriving by bus rather than taxi.",
     hook: "What Kyoto looks like when it stops performing.",
     heroImage: "https://kamisoe.com/img/ogp/ogp.jpg",
     lat: 35.0455,
@@ -206,10 +206,36 @@ export const realNeighborhoods: RealNeighborhood[] = [
     featured: false,
   },
   {
+    // Added Dec 2026 so the station food counters and the Toji stops stop
+    // showing a placeholder area. Factual copy; JJ to rewrite in their own voice.
+    slug: "kyoto-station",
+    name: "Kyoto Station & Toji",
+    intro:
+      "Most visitors arrive at Kyoto Station and leave it as fast as they can. Take the Hachijo exit on the south side instead: the food counters in the station come first, then a short walk west to the old toy shop in front of Toji's east gate and the five-storey pagoda behind it. On the 21st of each month the temple grounds fill with the Kobo market.",
+    hook: "Leave by the Hachijo exit — Toji's pagoda is a short walk west.",
+    heroImage: "/images/verified-venues/toji-koboichi.jpg",
+    lat: 34.9826,
+    lng: 135.7531,
+    tags: ["South", "Walkable"],
+    bestFor: ["a first or last morning near the station"],
+    whenToGo: "the 21st of the month, when the Kobo market is on",
+    halfDayRoute:
+      "Pick up a SIZUYA sandwich at the Hachijo exit. Walk west to Kyodo Gangu Hirata, then go into the Toji grounds.",
+    anchorPlaceSlugs: ["shizuya-kyoto-station-food", "kyodo-gangu-hirata", "toji-koboichi"],
+    placeSlugs: [
+      "shizuya-kyoto-station-food",
+      "hatsuda-kyoto-station-food",
+      "wabiya-korekidou-station-food",
+      "kyodo-gangu-hirata",
+      "toji-koboichi",
+    ],
+    featured: false,
+  },
+  {
     slug: "marutamachi",
     name: "Marutamachi",
     intro:
-      "The Imperial Palace grounds take up a significant piece of central Kyoto, and Marutamachi sits beside that fact without making much of it. Seikosha, one of the most intentional bookstores in the city, treats books as cultural objects worth seeking out — not commodities in a browsing pile. The combination of palace wall and good bookshop, close together and unhurried, is the neighbourhood's quiet argument.",
+      "The Imperial Palace grounds take up a significant piece of central Kyoto, and Marutamachi sits beside that fact without making much of it. Seikosha, one of the most intentional bookstores in the city, treats books as cultural objects worth seeking out — not commodities in a browsing pile. The combination of palace wall and good bookshop, close together and unhurried, is the neighborhood's quiet argument.",
     hook: "Seikosha, the palace wall, and nothing that needs to be rushed.",
     heroImage:
       "https://www.seikosha-books.com/assets/themes/seik-2026-a/img/ogp-image-2021-a.png",
@@ -266,8 +292,8 @@ export const realNeighborhoods: RealNeighborhood[] = [
     slug: "imadegawa",
     name: "Imadegawa",
     intro:
-      "The whole argument for Imadegawa is one restaurant. Fuyoen combines Kyoto-style Chinese cooking with Thai dishes in the kind of neighbourhood space that does not advertise, does not explain itself, and has been open long enough to be simply assumed by the people who live nearby. That combination, in that room, with that lack of performance, is harder to find than it sounds.",
-    hook: "One unexpected restaurant. That's the whole neighbourhood, honestly.",
+      "The whole argument for Imadegawa is one restaurant. Fuyoen combines Kyoto-style Chinese cooking with Thai dishes in the kind of neighborhood space that does not advertise, does not explain itself, and has been open long enough to be simply assumed by the people who live nearby. That combination, in that room, with that lack of performance, is harder to find than it sounds.",
+    hook: "One unexpected restaurant. That's the whole neighborhood, honestly.",
     heroImage: "https://kyoto-fuyouen.jp/system_panel/uploads/images/cover04.jpg",
     lat: 35.0243,
     lng: 135.7588,

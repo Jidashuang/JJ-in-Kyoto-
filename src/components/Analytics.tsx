@@ -1,20 +1,18 @@
 import Script from "next/script";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 
 /**
- * Lightweight analytics loader. Provider is selected by env var, with no
- * network call when nothing is configured — production builds without
- * analytics ship zero overhead.
+ * Analytics loader.
  *
- * Supported providers:
+ *   • Vercel Web Analytics — always on. Cookieless, so no consent banner.
+ *     Turn it on for the project in the Vercel dashboard (Analytics tab);
+ *     until then its script request fails quietly. Sends nothing in dev.
  *   • Plausible — set NEXT_PUBLIC_PLAUSIBLE_DOMAIN
  *     (and optionally NEXT_PUBLIC_PLAUSIBLE_SCRIPT for self-hosted endpoints)
- *   • Google Analytics 4 — set NEXT_PUBLIC_GA_ID (e.g. "G-XXXX")
- *   • Vercel Analytics — set NEXT_PUBLIC_VERCEL_ANALYTICS=1
- *     (uses Vercel's auto-injected runtime; requires @vercel/analytics if you
- *     want the React SDK, but the script tag below works without it)
+ *   • Google Analytics 4 — set NEXT_PUBLIC_GA_ID (e.g. "G-XXXX"). GA sets
+ *     cookies, which would need a consent banner.
  *
- * If multiple are set, all run. Both are no-ops in dev unless explicitly
- * configured.
+ * If several are configured, all run.
  */
 
 export function Analytics() {
@@ -25,6 +23,7 @@ export function Analytics() {
 
   return (
     <>
+      <VercelAnalytics />
       {plausibleDomain && (
         <Script
           strategy="afterInteractive"

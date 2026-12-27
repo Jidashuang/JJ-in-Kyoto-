@@ -21,7 +21,7 @@ export function locationLink(stop: Stop) {
 }
 
 export function walkingLink(stops: Stop[]) {
-  if (stops.length < 2) return stops[0] ? locationLink(stops[0]) : "/map";
+  if (stops.length < 2) return stops[0] ? locationLink(stops[0]) : "/neighborhoods";
   const query = new URLSearchParams({
     api: "1", travelmode: "walking", origin: pin(stops[0]), destination: pin(stops[stops.length - 1]),
   });
@@ -38,6 +38,13 @@ export function countLabel(n: number, noun = "place") {
   return n + " " + noun + (n === 1 ? "" : "s");
 }
 export function folio(n: number) {return String(n).padStart(2, "0")}
+
+/** Size class for a display title whose longest word would not fit at full size. Capitals count wider. */
+export function titleFit(title: string) {
+  const longest = Math.max(...title.split(/[\s\-‐–—/]+/).map(word =>
+    [...word].reduce((width, ch) => width + (/[A-Z0-9&]/.test(ch) ? 1 : 0.72), 0)));
+  return longest > 11 ? "fit-longer" : longest > 9 ? "fit-long" : undefined;
+}
 
 export type RouteChoice = {kind:"swap"|"extend"; stop:Stop};
 export function routeStops(stops: Stop[], choice: RouteChoice | undefined, selected: boolean) {

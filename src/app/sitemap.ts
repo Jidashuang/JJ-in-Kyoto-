@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { directory, areas } from "@/lib/field-guide";
+import { directory } from "@/lib/field-guide";
 import { features } from "@/data/features";
 import { neighborhoods } from "@/data/neighborhoods";
 import { siteUrl, siteIndexable } from "@/lib/site";
@@ -14,9 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/places",
     "/features",
     "/neighborhoods",
-    "/map",
     "/photo-credits",
-    ...areas.map(a=>"/map/"+a.slug),
   ].map((route) => ({
     url: `${siteUrl}${route}`,
     lastModified: now,

@@ -1,5 +1,6 @@
 import data from "@/data/venue-photos.json";
 import details from "@/data/venue-photo-details.json";
+import placeholders from "@/data/photo-placeholders.json";
 
 export type VenuePhotoRecord = {
   src: string;
@@ -56,4 +57,21 @@ const extraPhotos: Readonly<Record<string, VenuePhotoRecord[]>> = details;
 
 export function getExtraVenuePhotos(slug: string): VenuePhotoRecord[] {
   return Object.prototype.hasOwnProperty.call(extraPhotos,slug) ? extraPhotos[slug] : [];
+}
+
+const previews: Readonly<Record<string, string>> = placeholders;
+/** Tiny blurred preview shown while a local photo loads (scripts/photo-placeholders.mjs). */
+export function photoPlaceholder(src: string): string | undefined {
+  return Object.hasOwn(previews, src) ? previews[src] : undefined;
+}
+
+/**
+ * A photo note as readers see it beside the picture. File-handling remarks
+ * ("Web-size copy; display may crop.") stay on the credits page only.
+ */
+export function displayNote(note?: string) {
+  return note
+    ?.replace(/\s*Web-size (?:copy|version)[.;]?\s*(?:Display may crop|no crop in the photo gallery)\.?/gi, "")
+    .replace(/\s*(?:Unmodified \d+-pixel Flickr rendition|Original file, unchanged)\./gi, "")
+    .trim() || undefined;
 }

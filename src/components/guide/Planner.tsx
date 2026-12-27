@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowUp, ArrowUpRight, Bookmark, Check, Minus, Plus } from "lucide-react";
 import { countLabel, folio, isReference, locationLink, mergeWalk, walkingLink, type Stop } from "@/lib/guide-format";
 import { getVenueVisual } from "@/lib/venue-visuals";
-import { IllustrationLabel, VenueVisual } from "@/components/media/VenueVisual";
+import { VenueVisual } from "@/components/media/VenueVisual";
 
 const key = "kyoto-by-jj.walk.v1";
 let memory: string | null = null;
@@ -65,7 +65,7 @@ export function Planner({directory}:{directory:Stop[]}){
   if(!stops.length) return <div className="empty">
     <Bookmark size={27}/><h2>Where would you like to start?</h2>
     <p>Tap the bookmark on any place, or save a whole walk and make it your own.</p>
-    <div className="actions"><Link className="button" href="/places">Find a place</Link><Link className="textlink" href="/map">Browse half-day walks →</Link></div>
+    <div className="actions"><Link className="button" href="/places">Find a place</Link><Link className="textlink" href="/neighborhoods">Browse neighborhood walks →</Link></div>
   </div>;
   const ordered=stops.map(item=>item.slug);
   function move(i:number,by:number){
@@ -82,7 +82,7 @@ export function Planner({directory}:{directory:Stop[]}){
       <span className="index">{folio(i+1)}</span>
       <Link className="plan-name" href={"/places/"+s.slug}>
         {getVenueVisual(s.slug)&&<span className="picture thumb"><VenueVisual slug={s.slug} compact sizes="90px"/></span>}
-        <div><p className="eyebrow">{s.areaName}</p><h2>{s.name}</h2>{s.warning&&<p className="venue-warning">{s.warning}</p>}<IllustrationLabel slug={s.slug}/></div>
+        <div><p className="eyebrow">{s.areaName}</p><h2>{s.name}</h2>{s.warning&&<p className="venue-warning">{s.warning}</p>}</div>
       </Link>
       <div className="edit">
         <button disabled={!i} onClick={()=>move(i,-1)} aria-label={"Move "+s.name+" up"}><ArrowUp size={16}/></button>

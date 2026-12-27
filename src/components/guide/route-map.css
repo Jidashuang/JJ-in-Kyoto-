@@ -1,0 +1,23 @@
+/* Walk sketch maps: paper, faint ink streets, pale water, persimmon route. */
+.route-map {margin:0 0 44px}
+.route-map svg {display:block;width:100%;height:auto;border:1px solid var(--border)}
+.route-map .paper {fill:#f4f0e4}
+.route-map .water {fill:none;stroke:#c9d5cc;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.route-map .water.wide {stroke:#cbd8cf}
+.route-map .street {fill:none;stroke:var(--foreground);stroke-opacity:.3;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.route-map .street.minor {stroke-opacity:.18;stroke-width:.9}
+.route-map text {font-family:var(--font-inter),sans-serif;font-size:11px;fill:var(--foreground)}
+.route-map .line-label {font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",var(--serif);font-size:10.5px;fill:var(--foreground);fill-opacity:.62;paint-order:stroke;stroke:#f4f0e4;stroke-width:3px;stroke-linejoin:round}
+.route-map .line-label.water-name {fill:#4f6e61;fill-opacity:.9;font-size:11px}
+.route-map .route {fill:none;stroke:var(--red);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.1 7}
+.route-map .route.optional {stroke-opacity:.55;stroke-dasharray:.1 5}
+.route-map .stop circle {fill:var(--red);stroke:#f4f0e4;stroke-width:2.5}
+.route-map .stop text {fill:#fffdf5;font-weight:600;font-size:11.5px}
+.route-map .stop.optional circle {fill:#f4f0e4;stroke:var(--red);stroke-width:1.5;stroke-dasharray:3 2.4}
+.route-map .stop.optional text {fill:var(--red)}
+.route-map .finish {fill:var(--foreground)}
+.route-map .name-label {font-weight:550;paint-order:stroke;stroke:#f4f0e4;stroke-width:3.5px;stroke-linejoin:round}
+.route-map .compass path,.route-map .scale path {fill:none;stroke:var(--foreground);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.route-map .compass text,.route-map .scale text {font-size:10px;letter-spacing:.06em}
+.route-map figcaption {margin-top:8px;font-size:12px;line-height:1.55;color:var(--muted-foreground)}
+.route-map figcaption a {text-decoration:underline;text-underline-offset:3px}

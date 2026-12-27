@@ -1,4 +1,5 @@
 import "../guide-sources.css";
+import { pageMetadata } from "@/lib/page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageTitle, SectionTitle } from "@/components/guide/Guide";
@@ -9,11 +10,11 @@ import { directory } from "@/lib/field-guide";
 import { getVenuePhoto, getExtraVenuePhotos, venuePhotos } from "@/lib/venue-photos";
 import { getVenueVisual } from "@/lib/venue-visuals";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Image credits",
   description: "Photographers, reuse licenses and references for the illustrated entries in Kyoto by JJ.",
-  alternates: {canonical:"/photo-credits"},
-};
+  path: "/photo-credits",
+});
 
 export default function PhotoCreditsPage() {
   const photoCount = directory.filter(p => getVenuePhoto(p.slug)).length;
@@ -29,21 +30,21 @@ export default function PhotoCreditsPage() {
       {!!illustrated.length&&<a className="textlink" href="#illustrations">Illustrations ↓</a>}
     </div>
     <section id="photographs">
-      <SectionTitle label="Photographers & licenses" title="The photographs" href="/places?photos=1" action="Places with photos"/>
+      <SectionTitle label="Photographers & licenses" title="The photographs" href="/places" action="Browse places"/>
       <ul className="credit-grid">
         {Object.keys(venuePhotos).map(slug => <li key={slug} className="credit-entry" id={"credit-"+slug}>
           <div className="picture credit-thumb"><VenuePhoto slug={slug} sizes="(max-width: 760px) 42vw, 200px"/></div>
           <div className="credit-copy">
             <h3><Link href={"/places/"+slug}>{visible.get(slug)?.name ?? bySlug.get(slug)?.title ?? slug}</Link></h3>
             {!visible.has(slug)&&<p className="eyebrow">Archive entry</p>}
-            <VenuePhotoCredit slug={slug}/>
-            {getExtraVenuePhotos(slug).map(record=><VenuePhotoCredit key={record.src} slug={slug} record={record}/>)}
+            <VenuePhotoCredit slug={slug} full/>
+            {getExtraVenuePhotos(slug).map(record=><VenuePhotoCredit key={record.src} slug={slug} record={record} full/>)}
           </div>
         </li>)}
       </ul>
     </section>
     {!!illustrated.length&&<section className="chapter" id="illustrations">
-      <SectionTitle label="Editorial artwork" title="The illustrations" href="/places?illustrations=1" action="Illustrated places"/>
+      <SectionTitle label="Editorial artwork" title="The illustrations" href="/places" action="Browse places"/>
       <p className="credit-intro">These AI illustrations interpret a detail about each place. Their reference links provide context, not permission to reuse the original website’s images. For an up-to-date view, check the location on a map.</p>
       <ul className="credit-grid">
         {illustrated.map(({slug,name})=><li key={slug} className="credit-entry" id={"credit-"+slug}>
@@ -51,7 +52,7 @@ export default function PhotoCreditsPage() {
           <div className="credit-copy">
             <h3><Link href={"/places/"+slug}>{name}</Link></h3>
             <IllustrationLabel slug={slug}/>
-            <VenueVisualCredit slug={slug} className="byline"/>
+            <VenueVisualCredit slug={slug} className="byline" full/>
           </div>
         </li>)}
       </ul>
