@@ -1,7 +1,7 @@
 # Venue photo audit
 
-- 63 public-directory entries; 18 have reusable high-resolution imagery in the manifest.
-- 45 need a venue-specific HD image; 34 have an old remote image reference that is not evidence of reuse permission.
+- 57 public-directory entries; 18 have reusable high-resolution imagery in the manifest.
+- 39 need a venue-specific HD image; 33 have an old remote image reference that is not evidence of reuse permission.
 - 20 primary photos and 2 supplementary photos across visible and archive-only entries. Creative Commons photos are not all public domain.
 - Do not embed or regenerate an identifiable shop interior from an unlicensed photo; if using a future illustrated fallback, clearly label it and do not imply a photograph or current layout.
 - Suggested next pass: prioritize hero and standard entries; use an original photograph of the location or secure reuse terms and record the author. Older photographs and actual food shots have distinct captions.
@@ -37,7 +37,6 @@ A verified lower-resolution reference for [WIFE&HUSBAND](https://www.flickr.com/
 - 古都香 (kotoka-kyoto) — minimal; legacy image reference, rights unverified
 - WIFE&HUSBAND (wife-and-husband) — hero; legacy image reference, rights unverified
 - Meditations (meditations-kyoto) — minimal; legacy image reference, rights unverified
-- knot café (knot-cafe) — minimal; legacy image reference, rights unverified
 - 市川屋珈琲 (ichikawaya-coffee) — standard; legacy image reference, rights unverified
 - 喫茶アマゾン (cafe-amazon-kyoto) — minimal; legacy image reference, rights unverified
 - ナカガワ小麦店 (nakagawa-komugiten) — minimal; legacy image reference, rights unverified
@@ -45,19 +44,16 @@ A verified lower-resolution reference for [WIFE&HUSBAND](https://www.flickr.com/
 - まるき製パン所 (maruki-seipanjo) — minimal; legacy image reference, rights unverified
 - さか井 (sakai-kyoto) — minimal; legacy image reference, rights unverified
 - おが和 (okawa-kyoto) — minimal; no existing image reference
-- あおい (aoi-kyoto) — minimal; no existing image reference
 - 芙蓉園 (fuyoen-kyoto) — minimal; legacy image reference, rights unverified
 - 大鵬 (taiho-kyoto) — minimal; no existing image reference
 - BEER PUB TAKUMIYA (beer-pub-takumiya) — minimal; legacy image reference, rights unverified
 - アジェ 松原本店 (aje-matsubara) — minimal; legacy image reference, rights unverified
-- おやじ (oyaji-kyoto) — minimal; no existing image reference
 - 京極かねよ (kyogoku-kaneyo) — minimal; legacy image reference, rights unverified
 - レボリューションブックス (revolution-books-kyoto) — minimal; legacy image reference, rights unverified
 - バー・ロッキングチェア (bar-licking-chair) — minimal; legacy image reference, rights unverified
 - Soil (soil-kyoto) — standard; legacy image reference, rights unverified
 - かみ添 (kamisoe) — hero; legacy image reference, rights unverified
 - 阿以波 (aiha) — minimal; legacy image reference, rights unverified
-- ギャラリー啓 (gallery-kei) — minimal; no existing image reference
 - 郷土玩具 平田 (kyodo-gangu-hirata) — minimal; legacy image reference, rights unverified
 - 開化堂 (kaikado) — standard; legacy image reference, rights unverified
 - 辻和金網 (tsujiwa-kanaami) — minimal; legacy image reference, rights unverified
@@ -73,6 +69,4 @@ A verified lower-resolution reference for [WIFE&HUSBAND](https://www.flickr.com/
 - アローンヌノ (allouneno) — minimal; no existing image reference
 - Slō (slo-kyoto) — minimal; no existing image reference
 - はつだ 京都駅弁 (hatsuda-kyoto-station-food) — minimal; no existing image reference
-- おがわうどん (ogawa-udon) — minimal; no existing image reference
 - 侘家古暦堂 京都駅店 (wabiya-korekidou-station-food) — minimal; no existing image reference
-- 白峯屋 京都駅 (hakushokuya-kyoto-station-food) — minimal; no existing image reference

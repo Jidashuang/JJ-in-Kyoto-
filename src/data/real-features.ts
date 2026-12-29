@@ -82,7 +82,7 @@ export const realFeatures: RealFeature[] = [
     intro:
       "Books, records, prints — the Kyoto that is read rather than eaten.",
     body:
-      "Bookshops that are also tables; a record shop that curates like a small label; galleries and museum-houses where looking slowly is the entire offer. These places share a posture: you stand still, the room begins to speak, and an hour goes elsewhere. Seikosha is a bookshop run like a small editorial — a tight selection of poetry, photography and Kyoto essays, the front table laid out like an argument. 100,000t Aronto is a tiny upstairs counterpart for zines and small-press fiction. Books & Things sets art monographs alongside ceramic objects, the way a real reader shelves them. Meditations is a record shop that doubles as its own ambient/drone label, three flights up. Gallery Kei mounts one or two works at a time and lights them as if they were being read. Sennoku Hakukokan is a small museum of ancient Chinese bronzes, deliberately dim. D&DEPARTMENT lives inside Bukkoji and treats objects as books: prefecture-by-prefecture editorial, slow browsing, a tea on the temple courtyard. Pace these stops one to a half-day; rushing them is the wrong sport.",
+      "Bookshops that are also tables; a record shop that curates like a small label; galleries and museum-houses where looking slowly is the entire offer. These places share a posture: you stand still, the room begins to speak, and an hour goes elsewhere. Seikosha is a bookshop run like a small editorial — a tight selection of poetry, photography and Kyoto essays, the front table laid out like an argument. 100,000t Aronto is a tiny upstairs counterpart for zines and small-press fiction. Books & Things sets art monographs alongside ceramic objects, the way a real reader shelves them. Meditations is a record shop that doubles as its own ambient/drone label, three flights up. Sennoku Hakukokan is a small museum of ancient Chinese bronzes, deliberately dim. D&DEPARTMENT lives inside Bukkoji and treats objects as books: prefecture-by-prefecture editorial, slow browsing, a tea on the temple courtyard. Pace these stops one to a half-day; rushing them is the wrong sport.",
     coverImage: "/images/features/reading-rooms.jpg",
     kind: "collection",
     tags: ["Books", "Records", "Galleries"],
@@ -91,7 +91,6 @@ export const realFeatures: RealFeature[] = [
       "100000t-aronto",
       "books-and-things",
       "meditations-kyoto",
-      "gallery-kei",
       "senoku-hakukokan",
       "d-and-department-kyoto",
     ],

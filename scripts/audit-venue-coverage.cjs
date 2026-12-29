@@ -32,9 +32,11 @@ require.extensions[".tsx"] = require.extensions[".ts"] = (mod, filename) => {
   }}).outputText, filename);
 };
 
-const {directory} = require("@/lib/field-guide");
+const {places} = require("@/data/places");
+const {directory,stopFor} = require("@/lib/field-guide");
 const {isReference} = require("@/lib/guide-format");
-const referenceOnly = new Set(directory.filter(isReference).map(s=>s.slug));
+const references = places.filter(isReference).map(stopFor);
+const referenceOnly = new Set(references.map(s=>s.slug));
 const {getVenuePhoto} = require("@/lib/venue-photos");
 const {getVenueVisual} = require("@/lib/venue-visuals");
 const publicSlugs = new Set(directory.map(stop=>stop.slug));
@@ -66,13 +68,14 @@ function check(slug,record){
 for(const group of available){
   const data=require("@/data/venue-illustrations/group-"+group+".json");
   for(const [slug,record] of Object.entries(data)){
-    if(!publicSlugs.has(slug))problems.push(slug+": not a public directory entry");
+    if(!publicSlugs.has(slug)&&!referenceOnly.has(slug))problems.push(slug+": unknown illustration entry");
     if(seen.has(slug))problems.push(slug+": duplicate manifest assignment");
     seen.add(slug);
     check(slug,record);
   }
 }
 for(const {slug} of directory){
+  if(referenceOnly.has(slug))problems.push(slug+": reference in public directory");
   const visual=getVenueVisual(slug);
   if(!visual){tally.missing++;missing.push(slug);continue}
   tally[visual.kind]++;
@@ -85,23 +88,35 @@ const React = require("react");
 const {renderToStaticMarkup} = require("react-dom/server");
 const {Entry} = require("@/components/guide/Entries");
 const {Photo} = require("@/components/guide/Guide");
+const {VenueVisualCredit} = require("@/components/media/VenueVisual");
 let checked=0;
-for(const stop of directory) {
+for(const stop of [...directory,...references]) {
   const visual=getVenueVisual(stop.slug);
   if(!visual)continue;
   for(const [name,component,props] of [
     ["gallery", Entry, {stop}], ["list", Entry, {stop,row:true}], ["detail", Photo, {stop,link:false}],
   ]){
+    if(isReference(stop)&&name!=="detail")continue;
     const html=renderToStaticMarkup(React.createElement(component,props));
     const images=html.match(/<img\b[^>]+>/g)||[];
     if(images.length!==1||![visual.src,encodeURIComponent(visual.src)].some(src=>images[0].includes(src))){
       problems.push(stop.slug+": incorrect or missing "+name+" image");
     }
-    if(html.includes('class="illustration-label">AI illustration · not a photograph</span>')!==(visual.kind==="illustration")){
+    const illustrated=visual.kind==="illustration";
+    const alt=images[0]?.match(/alt="([^"]*)"/)?.[1]??"";
+    const disclosedOnce=(alt.match(/\bAI\b/g)||[]).length===1 && /not a photo(?:graph)?\b/i.test(alt);
+    if(html.includes('class="ai-mark"')!==illustrated || (illustrated&&!disclosedOnce)){
       problems.push(stop.slug+": incorrect "+name+" disclosure");
     }
-    if(name==="detail"&&visual.sourceUrl&&!html.includes(visual.sourceUrl.replaceAll("&","&amp;").replaceAll("'","&#x27;"))){
-      problems.push(stop.slug+": source link not rendered");
+    if(name==="detail"){
+      let credit=html;
+      if(illustrated&&!isReference(stop)){
+        if(!html.includes('href="/photo-credits#credit-'+stop.slug+'"'))problems.push(stop.slug+": missing credit link");
+        credit=renderToStaticMarkup(React.createElement(VenueVisualCredit,{slug:stop.slug,full:true}));
+      }
+      if(visual.sourceUrl&&!credit.includes(visual.sourceUrl.replaceAll("&","&amp;").replaceAll("'","&#x27;"))){
+        problems.push(stop.slug+": source link not rendered");
+      }
     }
     checked++;
   }

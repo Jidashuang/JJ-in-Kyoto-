@@ -395,7 +395,7 @@ export const realPlaces: RealPlace[] = [
     address: "京都市上京区東今小路町758-1",
     website: "https://knotcafe-kyoto.com/",
     warning: "Closed. This is an archive note, not a stop to plan a visit around.",
-    mapsUrl: "https://maps.google.com/?q=knot+cafe+Kyoto",
+    displayTierOverride: "hidden",
     excerpt:
       "A former Nishijin café near Kitano Tenmangū, remembered for its little sandwiches.",
     body:
@@ -405,7 +405,7 @@ export const realPlaces: RealPlace[] = [
     gallery: [
       "https://ja.kyoto.travel/resource/tourism/2832-1.jpg",
     ],
-    featured: true,
+    featured: false,
     topPick: false,
     sourceFeature: "Cafe",
   },
@@ -1516,18 +1516,11 @@ export const realPlaces: RealPlace[] = [
     titleJa: "ギャラリー啓",
     category: ["Art", "Craft"],
     tags: ["Quiet"],
-    address: "671-1 Kueinmae-cho, Ebisugawa agaru, Teramachi Street, Nakagyo-ku, Kyoto 604-0993",
-    hours: "11:30-18:00 / irregularly closed",
-    website: "http://gallerykei.jp/",
-    mapsUrl: "https://maps.google.com/?q=Gallery+Kei+Kyoto",
-    body:
-      "Gallery Kei treats one or two works at a time as the whole event. White walls, diffused light, sound absorbed by the room — viewing closer to reading than to looking. Check the current show online before going; closed days vary by exhibit.",
-    essence: "A gallery that shows one thing at a time, and shows it properly.",
-    sensory:
-      "A single small room, white-walled, with one or two works and a lot of space around each. Light is diffused, sound is absorbed. The viewing is closer to reading than to looking.",
-    tip: "Exhibits rotate — check the current show online before visiting; closed days vary by exhibit.",
-    // TODO(manual-review): Could not retrieve a stable image URL from current sources.
-    featured: true,
+    // Closure notice: https://okanarts.com/blogs/blog/gallery-kei
+    warning: "Permanently closed on June 30, 2024.",
+    excerpt: "Gallery Kei was a Teramachi gallery specializing in Japanese folk textiles, crafts and pottery.",
+    displayTierOverride: "hidden",
+    featured: false,
     topPick: false,
     sourceFeature: "Gallery / Craft",
   },

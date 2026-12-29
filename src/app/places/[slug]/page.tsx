@@ -38,7 +38,7 @@ export default async function Venue({params}:Props){
   const body=[p.body,p.sensory,p.curatorNote].filter(note=>note&&note!==stop.caption&&!note.startsWith("This entry collects"));
   return <article className="wrap page">
     <StructuredData data={breadcrumbJsonLd([{name:"Home",url:"/"},{name:"Places",url:"/places"},{name:stop.name,url:"/places/"+slug}])}/>
-    <StructuredData data={placeJsonLd({...p,titleEn:stop.name,heroImage:photo?.src||""})}/>
+    {!isReference(stop)&&<StructuredData data={placeJsonLd({...p,titleEn:stop.name,heroImage:photo?.src||""})}/>}
     <Trail href="/places" label="Places">{area?<Link href={"/neighborhoods/"+area.slug}>{area.name}</Link>:stop.areaName}</Trail>
     <header className={"spread place-head"+(visual?"":" no-photo")}>
       <div className="place-title">

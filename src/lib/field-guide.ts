@@ -51,7 +51,7 @@ const walks: Record<string, Walk> = {
   murasakino: { ja:"紫野", title:"Paper, wood and water", time:"Late afternoon", note:"Look closely at the printed paper at Kamisoe, browse everyday objects at Lifetime and end at the public bath. Bring a small towel.", stops:["kamisoe","lifetime-kyoto","funaoka-onsen"]},
   sakaimachi: { ja:"堺町", title:"A silver pot of coffee", time:"Morning", note:"Start at the main Inoda room. Walk south along the grid until the smell of grilled fish announces the market.", stops:["inoda-coffee-main-store","nishiki-market"]},
   shichijo: { ja:"七条", title:"From pond to river", time:"Morning", note:"Follow the pond edge in Shosei-en. Take a closer look at the seams of a metal tea caddy, then cross the Kamo for a sandwich.", stops:["shoseien","kaikado","cafe-amazon-kyoto"]},
-  marutamachi: { ja:"丸太町", title:"A printed afternoon", time:"Afternoon", note:"Let the bookseller choose your first read. Walk south to the gallery and compare what a single object looks like on a wall and on a page.", stops:["seikosha","gallery-kei","ippodo-kyoto-main-store"]},
+  marutamachi: { ja:"丸太町", title:"A printed afternoon", time:"Afternoon", note:"Browse the books and zines at Seikosha. Head west to Teramachi, then walk south to the tea counter at Ippodo.", stops:["seikosha","ippodo-kyoto-main-store"]},
   sanjo: { ja:"三条", title:"Along the old shopfronts", time:"Afternoon", note:"Leave the bridge behind for the small shops west of the river. Pass all three coffee houses on the way west along Sanjo. Look up at the second storeys and pick just one place to sit down.", stops:["rokuyosha-basement","smart-coffee","inoda-coffee-main-store"]},
   kamigamo: { ja:"上賀茂", title:"Tools in the north", time:"Afternoon", note:"Give the hardware shelves some time, then leave the quiet residential blocks for a walk towards the shrine grounds.", stops:["bolts-hardware-store"],finish:"Kamigamo Shrine"},
   "kyoto-station": { ja:"京都駅・東寺", title:"South of the tracks", time:"Morning", note:"Leave the station by the Hachijo exit with a SIZUYA sandwich. Walk west to the toy shop in front of Toji's east gate, then into the temple grounds. On the 21st, the Kobo market is on.", stops:["shizuya-kyoto-station-food","kyodo-gangu-hirata"], finish:"Toji temple"},
@@ -106,7 +106,7 @@ export function lookup(slugs: string[]) {
 }
 // In list order, each neighborhood takes the first picture that no earlier one
 // has claimed, so the Neighborhoods grid never shows the same picture twice.
-// The neighborhood's own page and share card use the same cover.
+// The detail page uses this cover. Share cards use it when it is a photograph.
 const claimedCovers = new Set<string>();
 export const areas = neighborhoods.map(area=>{
   const walk = walks[area.slug];

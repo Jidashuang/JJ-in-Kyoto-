@@ -34,7 +34,6 @@ export const placeCoordinates: Readonly<Record<string, Coordinate>> = {
   "kaikado": { lat: 34.99398, lng: 135.76542, source: "poi" },
   "cafe-amazon-kyoto": { lat: 34.98994, lng: 135.76814, source: "block" },
   "seikosha": { lat: 35.01774, lng: 135.7698, source: "block" },
-  "gallery-kei": { lat: 35.01554, lng: 135.76741, source: "block" },
   "bolts-hardware-store": { lat: 35.06317, lng: 135.75116, source: "block" },
   "fuyoen-kyoto": { lat: 35.02903, lng: 135.75918, source: "block" },
   "kyodo-gangu-hirata": { lat: 34.98185, lng: 135.74947, source: "block" },

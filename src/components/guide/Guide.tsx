@@ -2,7 +2,7 @@ import Link from "next/link";
 import {ArrowRight, ArrowUpRight} from "lucide-react";
 import {VenueVisual, VenueVisualCredit} from "@/components/media/VenueVisual";
 import {getVenuePhoto} from "@/lib/venue-photos";
-import {countLabel,folio,type Stop} from "@/lib/guide-format";
+import {countLabel,folio,isReference,type Stop} from "@/lib/guide-format";
 import {printLabels,storyStops,type Area} from "@/lib/field-guide";
 import type {Feature} from "@/types/feature";
 
@@ -27,7 +27,7 @@ export function Photo({stop,link=true}:{stop:Stop;link?:boolean}){
   const image=<div className={"picture study"+(link?"":" complete-frame")}><VenueVisual slug={stop.slug} photoLabel={link} priority fit={link?"cover":"contain"} sizes="(max-width: 780px) 94vw, 46vw" /></div>;
   return <figure>
     {link?<Link href={"/places/"+stop.slug} className="caption-link">{image}<span>{stop.name} <ArrowUpRight size={14}/></span></Link>:image}
-    <figcaption><VenueVisualCredit slug={stop.slug} className="byline"/>{!link&&photo&&<a className="textlink full-photo" href={photo.src} target="_blank" rel="noreferrer">View full photograph ↗</a>}</figcaption>
+    <figcaption><VenueVisualCredit slug={stop.slug} className="byline" full={isReference(stop)}/>{!link&&photo&&<a className="textlink full-photo" href={photo.src} target="_blank" rel="noreferrer">View full photograph ↗</a>}</figcaption>
   </figure>
 }
 

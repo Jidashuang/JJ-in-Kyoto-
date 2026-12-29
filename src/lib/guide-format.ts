@@ -7,7 +7,7 @@ export type Stop = Pick<Place, "slug" | "title" | "titleJa" | "category" | "addr
 
 // Retain closed and unresolved records as references. Do not send a visitor
 // to an unverified pin, even if an old bookmark predates the correction.
-const references = new Set(["knot-cafe","aoi-kyoto","oyaji-kyoto","ogawa-udon","hakushokuya-kyoto-station-food"]);
+const references = new Set(["knot-cafe","gallery-kei","aoi-kyoto","oyaji-kyoto","ogawa-udon","hakushokuya-kyoto-station-food"]);
 export function isReference(stop: Pick<Stop,"slug" | "warning">) {
   return references.has(stop.slug) && !!stop.warning;
 }

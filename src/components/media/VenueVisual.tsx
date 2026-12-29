@@ -26,7 +26,7 @@ export function VenueVisual({slug, sizes, priority=false, eager=false, fit="cove
     {photoLabel&&<VenuePhotoLabel slug={slug}/>}
   </>;
   return <>
-    <Image src={visual.src} alt={label+": "+visual.alt} className="venue-illustration"
+    <Image src={visual.src} alt={visual.alt} className="venue-illustration"
       fill unoptimized preload={priority} loading={!priority && eager ? "eager" : undefined} style={{objectFit:fit}} />
     <span className="ai-mark" aria-hidden="true" title={label}>{compact ? "AI" : "AI illustration"}</span>
   </>;
