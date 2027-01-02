@@ -15,6 +15,15 @@
 .route-map .stop text {fill:#fffdf5;font-weight:600;font-size:11.5px}
 .route-map .stop.optional circle {fill:#f4f0e4;stroke:var(--red);stroke-width:1.5;stroke-dasharray:3 2.4}
 .route-map .stop.optional text {fill:var(--red)}
+/* Reflect the reader's active branch selection without re-projecting on the client. */
+[data-selected="true"] .route-map .route[data-branch="alt"] {stroke-opacity:1;stroke-dasharray:.1 7}
+[data-selected="true"] .route-map .stop[data-branch="alt"] circle {fill:var(--red);stroke:#f4f0e4;stroke-width:2.5;stroke-dasharray:none}
+[data-selected="true"] .route-map .stop[data-branch="alt"] text {fill:#fffdf5}
+[data-choice="swap"][data-selected="true"] .route-map .route[data-branch="default"] {stroke-opacity:.55;stroke-dasharray:.1 5}
+[data-choice="swap"][data-selected="true"] .route-map .stop[data-branch="default"] circle {fill:#f4f0e4;stroke:var(--red);stroke-width:1.5;stroke-dasharray:3 2.4}
+[data-choice="swap"][data-selected="true"] .route-map .stop[data-branch="default"] text {fill:var(--red)}
+[data-choice]:not([data-selected="true"]) .route-map .name-label[data-branch="alt"],
+[data-choice="swap"][data-selected="true"] .route-map .name-label[data-branch="default"] {fill-opacity:.65}
 .route-map .finish {fill:var(--foreground)}
 .route-map .name-label {font-weight:550;paint-order:stroke;stroke:#f4f0e4;stroke-width:3.5px;stroke-linejoin:round}
 .route-map .compass path,.route-map .scale path {fill:none;stroke:var(--foreground);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}

@@ -17,10 +17,12 @@ const names: Record<string, string> = {
   "sakai-kyoto": "Sakai", "izuju": "Izuju", "okawa-kyoto":"Okawa", "aoi-kyoto":"Aoi", "fuyoen-kyoto":"Fuyoen",
   "taiho-kyoto":"Taiho", "aje-matsubara":"Aje Matsubara", "oyaji-kyoto":"Oyaji",
   "okabashi":"Kyoto Udon Okakita", "kyogoku-kaneyo":"Kyogoku Kaneyo", "kyotofu-toyouke-jaya":"Toyouke Jaya",
+  "kaian-kawamichiya":"Misoka-an Kawamichiya",
   "revolution-books-kyoto":"Revolution Books", "bar-licking-chair":"Bar Rocking Chair",
   "kamisoe":"Kamisoe", "aiha":"Aiba", "gallery-kei":"Gallery Kei",
   "kyodo-gangu-hirata":"Kyodo Gangu Hirata", "kaikado":"Kaikado", "tsujiwa-kanaami":"Tsujiwa Kanaami",
-  "seikosha":"Seikosha", "mitate-kyoto":"Mitate", "gojo-guesthouse-honkan":"Gojo Guesthouse",
+  "seikosha":"Seikosha", "mitate-kyoto":"Mitate", "kawai-kanjiro-memorial-museum":"Kawai Kanjiro’s House",
+  "gojo-guesthouse-honkan":"Gojo Guesthouse",
   "shizuya-kyoto":"Shizuya Kyoto", "shizuya-kyoto-station-food":"SIZUYA Kyoto Station",
   "allouneno":"Allouneno", "hatsuda-kyoto-station-food":"Hatsuda, Kyoto Station", "ogawa-udon":"Ogawa Udon",
   "wabiya-korekidou-station-food":"Wabiya Korekido, Kyoto Station", "hakushokuya-kyoto-station-food":"Hakushokuya, Kyoto Station",
@@ -68,6 +70,7 @@ const districts: Record<string,string> = {
   "revolution-books-kyoto":"kawaramachi", "aje-matsubara":"kawaramachi", "beer-pub-takumiya":"karasuma",
   "okawa-kyoto":"karasuma", "le-petitmec-omake":"nakagyo","meditations-kyoto":"marutamachi",
   "taiho-kyoto":"nakagyo","shizuya-kyoto":"shichijo","allouneno":"gojo",
+  "kaian-kawamichiya":"sanjo","kawai-kanjiro-memorial-museum":"higashiyama",
 };
 const captions: Record<string,string> = {
   "kiyomizudera":"A timber terrace suspended over the eastern hills.", "nishiki-market":"Pickles, rolled omelettes and knife shops under a single roof.",
@@ -94,7 +97,7 @@ export function stopFor(p: Place): Stop {
 
 // Photos that show a shop as it no longer looks stay on the venue's own page,
 // where they are dated, and are never used as a cover.
-const outdated = new Set(["izuju"]);
+const outdated = new Set(["izuju", "kaian-kawamichiya"]);
 export function coverPhoto(slug: string) {
   return outdated.has(slug) ? undefined : getVenuePhoto(slug);
 }

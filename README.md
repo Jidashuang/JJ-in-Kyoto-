@@ -1,236 +1,129 @@
 # Kyoto by JJ
 
-> 京都のコーヒー・本・古いお店・腰を下ろせる場所など、静かな楽しみを紹介する街ガイドサイト（個人プロジェクト・制作中）。
+> 京都のコーヒー・本・古いお店・腰を下ろせる場所など、静かな楽しみを紹介する街ガイドサイト（個人プロジェクト）。
 
-A curated city guide to Kyoto’s quieter pleasures — coffee, books, old shops, and somewhere to sit.  
-Built with an editorial, magazine-inspired aesthetic using Next.js App Router and static-first rendering.
+A personal field guide to Kyoto’s quieter rooms — old coffee houses, independent bookshops, craft workshops, neighborhood counters, and half-day walks.  
+Built with a printed-guide aesthetic using Next.js 16 App Router, TypeScript, static-first rendering, and OpenStreetMap route sketches.
 
 ---
 
-## Overview
+## Highlights
 
-This project is a content-first Kyoto travel guide with:
-
-- statically generated pages for speed and reliability
-- typed local data for places, features, and neighborhoods
-- SEO basics (metadata, Open Graph, sitemap, robots)
-- Vercel-ready deployment defaults
+- **Seasonal home-page issues (`src/data/issue.ts`)**: Published as winter, spring, summer, and autumn issues (`冬号` / `春号` / `夏号` / `秋号`). Daily revalidation switches the cover plates, shortlist, featured walk, neighborhoods, and stories on the Kyoto calendar without redeploying, ensuring no photograph repeats on the page.
+- **59 verified directory entries (`src/data/real-places.ts`)**: Searchable in English and Japanese (`/places`) with URL-synced query, intent chips, neighborhood/category/tag filters, and gallery/list views. Closed or unverified source venues remain accessible at their slugs as `noindex` archive reference notes so old bookmarks never lead to dead pins.
+- **16 neighborhoods with half-day walks & sketch maps (`src/lib/field-guide.ts`, `src/components/guide/RouteMap.tsx`)**: Each neighborhood page (`/neighborhoods/[slug]`) combines local directory picks with an ordered half-day walk, interactive swap/extension choices (`?via=...`), and an OpenStreetMap river-and-street sketch map (`/map` permanently redirects here).
+- **My walk planner (`/plan`, `src/components/guide/Planner.tsx`)**: Browser-local bookmarks with reordering, a live custom `<RouteMap>`, conflict-safe shareable walk URLs (`/plan?stops=slug1,slug2,...`), and multi-leg Google Maps walking directions.
+- **Strict image provenance (`/photo-credits`, `docs/photo-audit.md`)**: Every public entry uses either a locally stored, license-verified photograph (with blur placeholders and dated historical captions where applicable) or an individually labeled editorial vector illustration (`AI illustration · not a photograph`).
+- **SEO & share cards**: Per-route canonical metadata (`src/lib/page-metadata.ts`), build-time 1200×630 Open Graph cards (`src/lib/social-card.tsx`) with Japanese font subsetting, and Schema.org JSON-LD (`WebSite`, `BreadcrumbList`, `TouristAttraction` with `GeoCoordinates`, `Article`, `TouristDestination`).
 
 ---
 
 ## Tech Stack
 
-- **Framework**: Next.js 16 (App Router)
-- **Language**: TypeScript
-- **UI**: React 19
-- **Styling**: Tailwind CSS v4
-- **Components**: shadcn/ui primitives
-- **Fonts**: `next/font` (Cormorant Garamond + Inter)
+- **Framework**: Next.js 16 (App Router, Turbopack)
+- **Language**: TypeScript 5
+- **UI**: React 19, Lucide icons
+- **Styling**: Custom editorial CSS (`src/app/atlas.css`, `src/app/guide-sources.css`) + Tailwind CSS v4
+- **Fonts**: `next/font/google` (`Cormorant Garamond` + `Inter`, plus `Shippori Mincho` in Satori OG cards)
 
 ---
 
-## Project Architecture
+## Project Structure
 
 ```text
 kyoto-guide/
+├── .github/workflows/ci.yml       # Lint, typecheck, visual/photo audits, Next build
+├── docs/photo-audit.md            # Generated ledger of cleared photos & field-shoot priorities
+├── public/
+│   ├── images/
+│   │   ├── field-notes/           # Original editorial photography by JJ
+│   │   ├── verified-venues/       # License-cleared HD venue photographs
+│   │   └── venue-illustrations/   # Labeled editorial SVG illustrations
+│   ├── apple-icon.png             # 180×180 opaque paper masthead seal
+│   ├── icon.png                   # 512×512 transparent masthead seal
+│   └── favicon.ico                # Multi-frame seal favicon
+├── scripts/
+│   ├── audit-venue-coverage.cjs   # Verifies 100% visual coverage & React disclosure markup
+│   ├── audit-venue-photos.cjs     # Verifies HD photo dimensions, licenses & writes docs/photo-audit.md
+│   ├── map-base.mjs               # Fetches & simplifies Kyoto rivers/streets from Overpass (OSM)
+│   └── photo-placeholders.mjs     # Generates tiny WebP blur placeholders for local photos
 ├── src/
 │   ├── app/
-│   │   ├── layout.tsx                 # global layout + site metadata
-│   │   ├── page.tsx                   # homepage
-│   │   ├── about/page.tsx
-│   │   ├── places/page.tsx
-│   │   ├── places/[slug]/page.tsx
-│   │   ├── features/page.tsx
-│   │   ├── features/[slug]/page.tsx
-│   │   ├── neighborhoods/page.tsx
-│   │   ├── neighborhoods/[slug]/page.tsx
-│   │   ├── map/page.tsx
-│   │   ├── sitemap.ts                 # dynamic sitemap.xml
-│   │   ├── robots.ts                  # dynamic robots.txt
-│   │   └── favicon.ico
+│   │   ├── layout.tsx             # Root layout, fonts, global metadata & WebSite JSON-LD
+│   │   ├── page.tsx               # Seasonal issue cover, search bar, shortlist, walk & stories
+│   │   ├── atlas.css              # Core paper-soot-persimmon design system
+│   │   ├── places/                # Searchable directory + [slug] detail & opengraph-image
+│   │   ├── neighborhoods/         # 16 neighborhoods with walks, sketch maps & opengraph-image
+│   │   ├── features/              # 7 thematic stories & opengraph-image
+│   │   ├── plan/                  # My walk planner (?stops= sharing, live map, Google Maps legs)
+│   │   ├── about/                 # Editorial method & usage notes
+│   │   ├── photo-credits/         # Full photographer, license & illustration reference colophon
+│   │   ├── og-image.png/route.tsx # Default build-time Open Graph card
+│   │   ├── sitemap.ts             # Dynamic sitemap.xml (enabled only on verified production origin)
+│   │   └── robots.ts              # Dynamic robots.txt
 │   ├── components/
-│   │   ├── layout/                    # Header/Footer/Container
-│   │   └── ui/                        # reusable typography + cards + tags
+│   │   ├── guide/                 # Cover, Entries, Guide, Itinerary, Planner, RouteMap
+│   │   ├── layout/                # Header, Footer, Masthead
+│   │   ├── media/                 # VenuePhoto, VenueVisual
+│   │   ├── Analytics.tsx          # Vercel Web Analytics + optional env-driven Plausible / GA4
+│   │   └── StructuredData.tsx     # JSON-LD script renderer
 │   ├── data/
-│   │   ├── places.ts
-│   │   ├── features.ts
-│   │   └── neighborhoods.ts
-│   ├── lib/
-│   │   ├── content.ts                 # typed content selectors/helpers
-│   │   └── utils.ts
-│   └── types/                         # shared TS interfaces
-├── public/
-│   ├── favicon.ico
-│   ├── icon.png
-│   ├── apple-icon.png
-│   └── og-image.png
-├── next.config.ts
-├── tsconfig.json
-└── package.json
+│   │   ├── issue.ts               # Seasonal home-page issues (winter / spring / summer / autumn)
+│   │   ├── real-places.ts         # Canonical venue records (public + archive entries)
+│   │   ├── real-neighborhoods.ts  # 16 Kyoto neighborhoods
+│   │   ├── real-features.ts       # 7 long-form thematic essays
+│   │   ├── venue-photos.json      # Cleared photography manifest & licenses
+│   │   ├── venue-illustrations/   # Grouped editorial SVG manifests
+│   │   └── map/                   # Simplified OSM Kyoto street/water base + 59 venue coordinates
+│   └── lib/                       # Field-guide selectors, route formatters, JSON-LD, social cards
+└── DESIGN.md                      # Kyoto by JJ visual & typographic specification
 ```
 
-### Rendering Strategy
-
-- Dynamic route segments (`[slug]`) use `generateStaticParams`.
-- Content comes from local typed data (`src/data/*`).
-- Pages are pre-rendered at build time where possible.
-
 ---
 
-## SEO and Metadata
+## Local Development & Verification
 
-The app includes baseline technical SEO:
-
-- global `metadata` in `src/app/layout.tsx`
-- canonical base URL via `metadataBase`
-- Open Graph + Twitter card metadata
-- robots directives
-- `sitemap.xml` from `src/app/sitemap.ts`
-- `robots.txt` from `src/app/robots.ts`
-- favicon + icon declarations
-
-### Status
-
-Work in progress — not yet deployed to a public domain. Any fallback URL in the code is a placeholder and is not operated by me.
-
----
-
-## Local Development
-
-### Prerequisites
-
-- Node.js 18.17+ (Node 20+ recommended)
-- npm
-
-### Install
+### Install & run dev server
 
 ```bash
 npm install
-```
-
-### Run dev server
-
-```bash
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+### Quality & content audits
 
-### Production build (must pass before deploy)
+```bash
+npm run lint                       # ESLint
+npm run typecheck                  # TypeScript strict check
+npm run audit:visuals              # Verifies all public/reference visuals & SSR disclosure markup
+npm run audit:photos               # Verifies HD photo dimensions & Creative Commons provenance
+node scripts/audit-venue-photos.cjs --write   # Refreshes docs/photo-audit.md
+```
+
+### Data & asset utilities
+
+```bash
+npm run photos:placeholders        # Regenerates src/data/photo-placeholders.json after adding photos
+npm run map:base                   # Rebuilds src/data/map/kyoto-base.json from OpenStreetMap Overpass
+```
+
+### Production build & local preview
 
 ```bash
 npm run build
-npm run start
-```
-
-### Lint
-
-```bash
-npm run lint
+npm run start -- --hostname 127.0.0.1 --port 3113
 ```
 
 ---
 
-## Content Management
+## Deployment (Vercel)
 
-Main content files:
+Set `NEXT_PUBLIC_SITE_URL` in the **Production** environment to your verified `https://` origin (scheme and domain only). Until `NEXT_PUBLIC_SITE_URL` is set on a production deployment, `siteIndexable` (`src/lib/site.ts`) keeps `robots` set to `noindex` and omits public `sitemap.xml` entries so preview builds are never indexed prematurely.
 
-- `src/data/places.ts`
-- `src/data/features.ts`
-- `src/data/neighborhoods.ts`
-
-When adding entries:
-
-1. Use unique slugs.
-2. Keep cross-references valid (`placeSlugs`, `sourceFeature`, etc.).
-3. Add corresponding imagery in `public/` when available.
-4. Keep copy concise and editorial.
-
----
-
-## Route and Type Safety Checklist
-
-Before deployment, verify:
-
-- every slug referenced in one dataset exists in its target dataset
-- `generateStaticParams` returns all route params for dynamic pages
-- `generateMetadata` handles missing content safely
-- no broken links between `/places`, `/features`, `/neighborhoods`
-
----
-
-## Vercel Deployment Guide
-
-Set `NEXT_PUBLIC_SITE_URL` in the **Production** environment to the verified HTTPS origin (scheme and domain only). Until that is configured, the local preview sets `noindex` and advertises no public sitemap. Vercel Preview builds stay unindexed even when a canonical origin is supplied. Do not deploy using the example domain.
-
-### 1) Push repository
-
-Push the project to GitHub/GitLab/Bitbucket.
-
-### 2) Import to Vercel
-
-- Create a new project in Vercel
-- Import repository
-- Framework preset should auto-detect as **Next.js**
-
-### 3) Build settings
-
-Defaults are usually correct:
-
-- **Build Command**: `next build` (or `npm run build`)
-- **Output**: managed by Next.js
-- **Install Command**: `npm install`
-
-### 4) Environment variables
-
-No required secrets for current static/local-data architecture.  
-If you add external APIs later, define vars in Vercel Project Settings and avoid hardcoding credentials.
-
-### 5) Domain + SEO consistency
-
-- Attach your production domain in Vercel.
-- Update `siteUrl` references in metadata/sitemap/robots to match final domain.
-- Redeploy.
-
-### 6) Post-deploy checks
-
-After deployment, validate:
-
-- `/sitemap.xml` resolves
-- `/robots.txt` resolves
-- social preview appears for homepage share
-- favicon appears in browser tabs
-- all primary routes render without runtime errors
-
----
-
-## Recommended Next Improvements
-
-- ✅ Per-page Open Graph images for dynamic detail pages — `opengraph-image.tsx` files under `places/[slug]`, `features/[slug]`, `neighborhoods/[slug]` generate per-slug PNGs at build time via Next's metadata convention.
-- ✅ JSON-LD structured data (`WebSite`, `TouristAttraction`, `Article`, `TouristDestination`, `BreadcrumbList`) — see `src/lib/structured-data.ts` and `src/components/StructuredData.tsx`.
-- ✅ Analytics + Search Console verification metadata — env-driven via `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, etc. See `.env.example`.
-- Add content pipeline (MDX/CMS) if editorial volume grows beyond the typed local data files.
-- Curate cover JPGs for the seven feature themes — drop into `public/images/features/` with filenames matching feature slugs (see that directory's README for shot direction).
+Optional analytics and Search Console verification variables are documented in `.env.example`.
 
 ---
 
 ## License
 
-Portfolio project. All rights reserved.
-
-### Field Guide redesign
-
-The homepage leads into searchable places, neighborhoods, dedicated walking
-routes, stories, and a browser-local My walk planner. Visitors can save stops,
-reorder them, and hand their chosen route off to Google Maps. Existing place and
-article URLs remain available.
-
-Photo-backed cards use local images with credited source and license records.
-Every directory entry now has either a locally stored, source-credited photograph
-or a place-specific vector illustration labeled as AI artwork, not a photo.
-The photo filter only counts photographs. Browse /photo-credits for original
-sources and docs/photo-audit.md for remaining photographic gaps. Run
-npm run audit:visuals for full verified coverage. Hours should still be checked
-against the venue’s current information.
-
-Preview: npm run build && npm start -- --hostname 127.0.0.1 --port 3113
+Personal project by JJ. All rights reserved for original editorial text, design, and JJ’s photography; third-party venue photographs remain under their respective Creative Commons licenses as credited on `/photo-credits` and in `src/data/venue-photos.json`.

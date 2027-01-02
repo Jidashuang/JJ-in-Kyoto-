@@ -21,7 +21,10 @@ export default async function Story({params}:Props){
   const {slug}=await params,f=features.find(f=>f.slug===slug);
   if(!f) notFound();
   const {cover,stops}=storyStops(f),walk=stops.map(walkFor).find(Boolean);
-  const sentences=(f.body||"").split(/(?<=[.!?])\s+/);
+  const raw=(f.body||"").trim();
+  const paragraphs=raw.includes("\n\n")
+    ? raw.split(/\n\n+/).map(p=>p.trim()).filter(Boolean)
+    : (()=>{const s=raw.split(/(?<=[.!?])\s+/);return s.flatMap((_,i)=>i%3===0?[s.slice(i,i+3).join(" ")]:[])})();
   const next=features[(features.indexOf(f)+1)%features.length];
   return <article className="wrap page">
     <StructuredData data={breadcrumbJsonLd([{name:"Home",url:"/"},{name:"Stories",url:"/features"},{name:f.title,url:"/features/"+slug}])}/>
@@ -33,7 +36,7 @@ export default async function Story({params}:Props){
         <a href="#places" className="textlink">{countLabel(stops.length)} in the directory ↓</a>
       </div>{cover&&<Photo stop={cover}/>}
     </div>
-    <div className="essay">{sentences.map((_,i)=>i%3===0?<p key={i}>{sentences.slice(i,i+3).join(" ")}</p>:null)}</div>
+    <div className="essay">{paragraphs.map((p,i)=><p key={i}>{p}</p>)}</div>
     <section id="places" className="chapter"><SectionTitle label="From this story" title="Places to save" href="/places" action="All places"/><Entries items={stops}/></section>
     {walk&&<WalkBand area={walk}/>}
     <Link className="next" href={"/features/"+next.slug}><span className="eyebrow">Next story</span><h2>{next.title} →</h2></Link>

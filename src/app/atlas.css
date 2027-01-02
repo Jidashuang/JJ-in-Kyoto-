@@ -261,6 +261,13 @@ a:hover .picture img {transform:scale(1.035)}
 .edit button:not(:disabled):hover {color:var(--red)}
 .ink-block {display:flex;flex-direction:column;align-items:flex-start;padding:clamp(28px,3vw,50px)}
 .ink-block .textlink {margin-top:16px}
+.plan-main {min-width:0}
+.ink-block .plan-share {margin-top:12px;color:var(--light);border-color:#ffffff54}
+.ink-block .plan-share:hover {background:var(--light);color:var(--primary);border-color:var(--light)}
+.plan-links {display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:4px}
+.shared-walk-bar {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;background:#efece0;border:1px solid var(--border);padding:20px 24px;margin-bottom:32px}
+.shared-walk-bar p:not(.eyebrow) {margin-top:4px;color:var(--muted-foreground);font-size:14px}
+.shared-walk-bar .actions {margin-top:0}
 
 /* Responsive rhythm */
 @media(max-width:1050px){

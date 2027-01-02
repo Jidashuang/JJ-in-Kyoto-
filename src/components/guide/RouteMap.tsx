@@ -82,7 +82,7 @@ export function RouteMap({ stops, choice, finish }: { stops: Stop[]; choice?: Ro
     .map(p => ({ x0: p.x - 13, y0: p.y - 13, x1: p.x + 13, y1: p.y + 13 }));
 
   // A round scale bar of roughly 60–130 px.
-  const bar = [50, 100, 200, 250, 500, 1000].find(len => len * scale >= 60) ?? 1000;
+  const bar = [50, 100, 200, 250, 500, 1000, 2000].find(len => len * scale >= 60) ?? 2000;
   const barPx = bar * scale;
   // Labels keep clear of the compass, the scale bar and the dotted route itself.
   const chrome: Box[] = [{ x0: W - 52, y0: 16, x1: W - 16, y1: 72 }, { x0: 14, y0: H - 40, x1: 22 + barPx + 52, y1: H - 12 }];
@@ -101,11 +101,16 @@ export function RouteMap({ stops, choice, finish }: { stops: Stop[]; choice?: Ro
   const clear = (box: Box, obstacles: Box[][]) => obstacles.every(list => !list.some(b => overlaps(b, box)));
 
   // Stop names beside their markers: clear of the route if possible, never over another label.
+  const swapBranch = alt?.kind === "swap" && route.length > 1;
+  const trunk = swapBranch ? route.slice(0, -1) : route;
   const nameLabels = [
-    ...route.map((r, i) => ({ at: r.at, text: r.stop.name, key: r.stop.slug, i })),
-    ...(alt && altAt ? [{ at: altAt, text: (alt.kind === "swap" ? "or " : "+ ") + alt.stop.name, key: alt.stop.slug, i: -1 }] : []),
-    ...(finish && endAt ? [{ at: endAt, text: finish, key: "finish", i: -2 }] : []),
-  ].flatMap(({ at, text, key }) => {
+    ...route.map((r, i) => ({
+      at: r.at, text: r.stop.name, key: r.stop.slug, i,
+      branch: swapBranch && i === route.length - 1 ? ("default" as const) : undefined,
+    })),
+    ...(alt && altAt ? [{ at: altAt, text: (alt.kind === "swap" ? "or " : "+ ") + alt.stop.name, key: alt.stop.slug, i: -1, branch: "alt" as const }] : []),
+    ...(finish && endAt ? [{ at: endAt, text: finish, key: "finish", i: -2, branch: undefined }] : []),
+  ].flatMap(({ at, text, key, branch }) => {
     const w = text.length * 6.3 + 4;
     const spots = [
       { x: at.x + 17, y: at.y + 4, anchor: "start" as const, box: { x0: at.x + 15, y0: at.y - 9, x1: at.x + 17 + w, y1: at.y + 8 } },
@@ -117,7 +122,7 @@ export function RouteMap({ stops, choice, finish }: { stops: Stop[]; choice?: Ro
       .map(obstacles => spots.find(s => inside(s.box) && clear(s.box, obstacles))).find(Boolean);
     if (!spot) return [];
     taken.push(spot.box);
-    return [{ key, text, ...spot }];
+    return [{ key, text, branch, ...spot }];
   });
 
   // Street and river names: vertical for north–south lines, as on Kyoto's own
@@ -157,8 +162,7 @@ export function RouteMap({ stops, choice, finish }: { stops: Stop[]; choice?: Ro
     + (finish ? `; then ${finish}` : "");
 
   return <figure className="route-map">
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="route-map-title">
-      <title id="route-map-title">{"Sketch map of the walk: " + summary}</title>
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={"Sketch map of the walk: " + summary}>
       <defs>
         <filter id="route-map-ink" x="-2%" y="-2%" width="104%" height="104%">
           <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11" />
@@ -176,19 +180,20 @@ export function RouteMap({ stops, choice, finish }: { stops: Stop[]; choice?: Ro
           ? [...l.name].map((ch, i) => <tspan key={i} x={n1(l.x)} y={n1(l.y - ([...l.name].length - 1) * glyph / 2 + i * glyph + 4)}>{ch}</tspan>)
           : <tspan y={n1(l.y + 4)}>{l.name}</tspan>}
       </text>)}
-      <polyline className="route" points={route.map(r => n1(r.at.x) + "," + n1(r.at.y)).join(" ")} />
-      {altFrom && altAt && <line className="route optional" x1={n1(altFrom.x)} y1={n1(altFrom.y)} x2={n1(altAt.x)} y2={n1(altAt.y)} />}
+      {trunk.length > 1 && <polyline className="route" points={trunk.map(r => n1(r.at.x) + "," + n1(r.at.y)).join(" ")} />}
+      {swapBranch && <line className="route" data-branch="default" x1={n1(route[route.length - 2].at.x)} y1={n1(route[route.length - 2].at.y)} x2={n1(route[route.length - 1].at.x)} y2={n1(route[route.length - 1].at.y)} />}
+      {altFrom && altAt && <line className="route optional" data-branch="alt" x1={n1(altFrom.x)} y1={n1(altFrom.y)} x2={n1(altAt.x)} y2={n1(altAt.y)} />}
       {endAt && <line className="route optional" x1={n1(route[route.length - 1].at.x)} y1={n1(route[route.length - 1].at.y)} x2={n1(endAt.x)} y2={n1(endAt.y)} />}
       {endAt && <rect className="finish" x={n1(endAt.x - 5)} y={n1(endAt.y - 5)} width="10" height="10" transform={`rotate(45 ${n1(endAt.x)} ${n1(endAt.y)})`} />}
-      {alt && altAt && <g className="stop optional">
+      {alt && altAt && <g className="stop optional" data-branch="alt">
         <circle cx={n1(altAt.x)} cy={n1(altAt.y)} r="11" />
         <text x={n1(altAt.x)} y={n1(altAt.y + 4)} textAnchor="middle">{alt.kind === "swap" ? route.length : route.length + 1}</text>
       </g>}
-      {route.map((r, i) => <g key={r.stop.slug} className="stop">
+      {route.map((r, i) => <g key={r.stop.slug} className="stop" data-branch={swapBranch && i === route.length - 1 ? "default" : undefined}>
         <circle cx={n1(r.at.x)} cy={n1(r.at.y)} r="11" />
         <text x={n1(r.at.x)} y={n1(r.at.y + 4)} textAnchor="middle">{i + 1}</text>
       </g>)}
-      {nameLabels.map(l => <text key={l.key} className="name-label" x={n1(l.x)} y={n1(l.y)} textAnchor={l.anchor}>{l.text}</text>)}
+      {nameLabels.map(l => <text key={l.key} className="name-label" data-branch={l.branch} x={n1(l.x)} y={n1(l.y)} textAnchor={l.anchor}>{l.text}</text>)}
       <g className="compass" transform={`translate(${W - 34} 30)`}>
         <path d="M0 22V2M-4 8L0 2L4 8" />
         <text y="36" textAnchor="middle">N</text>

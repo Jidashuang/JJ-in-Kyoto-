@@ -1,8 +1,8 @@
-// Where each walk stop sits, for the route sketches on neighborhood pages.
+// Where each directory venue sits, for route sketches and Place JSON-LD.
 // From OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0), checked against
-// each place's street address in December 2026. "poi" means the place itself
-// is mapped; "block" is the centre of the 町 in its address, usually within
-// about 100 m. Good enough for a sketch, not for directions.
+// each place's street address. "poi" means the place itself is mapped; "block"
+// is the centre of the 町 in its address, usually within about 100 m.
+// Good enough for a sketch, not for turn-by-turn directions.
 export type Coordinate = { lat: number; lng: number; source: "poi" | "block" };
 
 export const placeCoordinates: Readonly<Record<string, Coordinate>> = {
@@ -38,6 +38,33 @@ export const placeCoordinates: Readonly<Record<string, Coordinate>> = {
   "fuyoen-kyoto": { lat: 35.02903, lng: 135.75918, source: "block" },
   "kyodo-gangu-hirata": { lat: 34.98185, lng: 135.74947, source: "block" },
   "shizuya-kyoto-station-food": { lat: 34.98448, lng: 135.75866, source: "poi" },
+  "kawai-kanjiro-memorial-museum": { lat: 34.99357, lng: 135.77438, source: "poi" },
+  "kaian-kawamichiya": { lat: 35.00985, lng: 135.76604, source: "block" },
+  "hitsuji-kyoto": { lat: 35.00419, lng: 135.77774, source: "block" },
+  "amuca-kyoto": { lat: 35.03181, lng: 135.75715, source: "block" },
+  "wife-and-husband": { lat: 35.04342, lng: 135.76174, source: "poi" },
+  "meditations-kyoto": { lat: 35.01917, lng: 135.76959, source: "block" },
+  "le-petitmec-omake": { lat: 35.00674, lng: 135.75552, source: "block" },
+  "maruki-seipanjo": { lat: 34.99871, lng: 135.75032, source: "poi" },
+  "sakai-kyoto": { lat: 35.0048, lng: 135.76204, source: "block" },
+  "okawa-kyoto": { lat: 35.00927, lng: 135.75548, source: "block" },
+  "taiho-kyoto": { lat: 35.01226, lng: 135.7405, source: "poi" },
+  "beer-pub-takumiya": { lat: 35.01218, lng: 135.76079, source: "poi" },
+  "aje-matsubara": { lat: 34.99986, lng: 135.76757, source: "block" },
+  "kyotofu-toyouke-jaya": { lat: 35.02781, lng: 135.7356, source: "poi" },
+  "revolution-books-kyoto": { lat: 35.00218, lng: 135.76992, source: "block" },
+  "bar-licking-chair": { lat: 35.00064, lng: 135.76623, source: "block" },
+  "mitate-kyoto": { lat: 35.05261, lng: 135.74897, source: "block" },
+  "fil-kyoto": { lat: 35.00509, lng: 135.76966, source: "block" },
+  "barber-higuchi": { lat: 35.00666, lng: 135.76633, source: "block" },
+  "gojo-guesthouse-honkan": { lat: 34.9952, lng: 135.77237, source: "block" },
+  "len-kyoto-kawaramachi": { lat: 34.9987, lng: 135.76732, source: "poi" },
+  "shizuya-kyoto": { lat: 34.98968, lng: 135.76448, source: "poi" },
+  "allouneno": { lat: 34.9945, lng: 135.76437, source: "block" },
+  "slo-kyoto": { lat: 34.99833, lng: 135.76694, source: "block" },
+  "hatsuda-kyoto-station-food": { lat: 34.98586, lng: 135.75681, source: "poi" },
+  "wabiya-korekidou-station-food": { lat: 34.98474, lng: 135.75766, source: "poi" },
+  "toji-koboichi": { lat: 34.98119, lng: 135.74771, source: "poi" },
 };
 
 /** Public places a walk can end at, keyed by the walk's `finish` name. */

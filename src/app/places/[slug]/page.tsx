@@ -31,7 +31,7 @@ export default async function Venue({params}:Props){
   const stop=stopFor(p),photo=getVenuePhoto(slug),visual=getVenueVisual(slug),archive=p.displayTier==="hidden";
   const area=areas.find(a=>a.slug===stop.area),walk=isReference(stop)?undefined:walkFor(stop);
   const extras=getExtraVenuePhotos(slug);
-  const story=features.find(f=>f.placeSlugs.includes(slug));
+  const stories=features.filter(f=>f.placeSlugs.includes(slug));
   const same=photoFirst(directory.filter(d=>d.slug!==slug&&!isReference(d)&&d.category.some(c=>stop.category.includes(c))&&getVenueVisual(d.slug))).slice(0,3);
   const details=[["Price",p.price||p.priceBand],["Reservations",p.reservation],["When to go",p.visitTime],["Allow",p.stayLength]].filter(([,value])=>value);
   const essentials=[["Hours / closures",p.hours],["Address",p.address]].filter(([,value])=>value);
@@ -71,12 +71,12 @@ export default async function Venue({params}:Props){
     {details.length>0&&<section className="practical" aria-label="Visit details">
       <dl>{details.map(([term,value])=><div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}</dl>
     </section>}
-    {(body.length>0||p.tip||story)&&<section className="note-sheet">
+    {(body.length>0||p.tip||stories.length>0)&&<section className="note-sheet">
       <div><p className="eyebrow">Field notes</p>{body.map((t,i)=><p key={i}>{t}</p>)}</div>
       <aside>
         {p.tip&&<><p className="eyebrow">Before you go</p><p>{p.tip}</p></>}
         {area&&<Link className="textlink" href={"/neighborhoods/"+area.slug}>Explore {area.name}<ArrowUpRight size={15}/></Link>}
-        {story&&<Link className="textlink" href={"/features/"+story.slug}>Read: {story.title}<ArrowUpRight size={15}/></Link>}
+        {stories.map(story=><Link key={story.slug} className="textlink" href={"/features/"+story.slug}>Read: {story.title}<ArrowUpRight size={15}/></Link>)}
       </aside>
     </section>}
     {walk?<WalkBand area={walk}/>:<Link className="next" href="/neighborhoods"><span className="eyebrow">Keep exploring</span><h2>Choose a neighborhood walk →</h2></Link>}

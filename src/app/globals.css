@@ -8,12 +8,10 @@
 @source not "../../.git";
 @source not "../../.next_pre_debug_20260419";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
     --font-sans: var(--font-inter);
     --font-serif: var(--font-display);
-    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
         "Liberation Mono", "Courier New", monospace;
 
     --color-background: var(--background);
@@ -53,15 +51,6 @@
     --destructive: #a04432;
     --input: var(--border);
     --radius: 0.5rem;
-    --el-shadow-inset: rgba(0, 0, 0, 0.075) 0px 0px 0px 0.5px inset;
-    --el-shadow-outline:
-        rgba(0, 0, 0, 0.06) 0px 0px 0px 1px,
-        rgba(0, 0, 0, 0.04) 0px 1px 2px,
-        rgba(0, 0, 0, 0.04) 0px 2px 4px;
-    --el-shadow-card:
-        rgba(0, 0, 0, 0.4) 0px 0px 1px,
-        rgba(0, 0, 0, 0.04) 0px 4px 4px;
-    --el-shadow-warm: rgba(78, 50, 23, 0.04) 0px 6px 16px;
 }
 
 @layer base {
@@ -82,7 +71,6 @@
     body {
         @apply bg-background text-foreground;
         min-height: 100dvh;
-        letter-spacing: 0.16px;
     }
 
     h1,
@@ -91,18 +79,9 @@
     h4,
     h5,
     h6 {
-        font-family: Waldenburg, "Waldenburg Fallback", var(--font-display), serif;
-        font-weight: 300;
-        letter-spacing: normal;
+        font-family: var(--font-display), Georgia, serif;
+        font-weight: 500;
         font-feature-settings: "kern" 1, "liga" 1, "dlig" 1;
-    }
-
-    :focus-visible {
-        @apply outline-none ring-1 ring-ring ring-offset-1 ring-offset-background;
-    }
-
-    p {
-        letter-spacing: 0.16px;
     }
 
     a {
@@ -111,154 +90,5 @@
 
     hr {
         @apply border-0 border-t border-border;
-    }
-
-    ::selection {
-        background-color: rgb(147 197 253 / 30%);
-    }
-}
-
-@layer utilities {
-    .prose-kyoto {
-        @apply font-sans text-base text-muted-foreground;
-        line-height: 1.6;
-        letter-spacing: 0.16px;
-    }
-
-    .prose-kyoto p + p {
-        margin-top: 1.15em;
-    }
-
-    .img-placeholder {
-        @apply relative flex items-center justify-center overflow-hidden bg-secondary;
-        background-image: linear-gradient(
-            145deg,
-            rgba(245, 245, 245, 1) 0%,
-            rgba(245, 242, 239, 0.75) 55%,
-            rgba(255, 255, 255, 1) 100%
-        );
-    }
-
-    .editorial-kicker {
-        @apply font-sans text-[0.75rem] uppercase text-[#777169];
-        letter-spacing: 0.14px;
-        font-weight: 500;
-    }
-
-    .editorial-rule {
-        @apply relative h-px w-full;
-        background: rgba(0, 0, 0, 0.05);
-    }
-
-    .editorial-rule::after {
-        content: "";
-        @apply absolute left-0 top-0 h-px w-16;
-        background: #777169;
-    }
-
-    .editorial-standfirst {
-        @apply text-foreground;
-        font-family: Waldenburg, "Waldenburg Fallback", var(--font-display), serif;
-        font-size: clamp(2.25rem, 5vw, 3rem);
-        font-weight: 300;
-        line-height: 1.08;
-        letter-spacing: -0.96px;
-    }
-
-    .cover-frame {
-        @apply rounded-3xl bg-background;
-        box-shadow: var(--el-shadow-inset), var(--el-shadow-outline);
-    }
-
-    .label-xs {
-        @apply font-sans text-[0.75rem] uppercase text-[#777169] select-none;
-        letter-spacing: 0.14px;
-        font-weight: 500;
-    }
-
-    .reference-shelf {
-        @apply rounded-3xl border border-border bg-secondary;
-        box-shadow: var(--el-shadow-inset);
-    }
-
-    .section-paper {
-        background-color: #ffffff;
-    }
-
-    .section-warm {
-        background-color: #f5f5f5;
-    }
-
-    .section-tint {
-        background: linear-gradient(
-            135deg,
-            #ffffff 0%,
-            #f5f5f5 54%,
-            rgba(245, 242, 239, 0.82) 100%
-        );
-    }
-
-    .section-ink {
-        background-color: #000000;
-        color: #ffffff;
-    }
-
-    .note-panel {
-        @apply rounded-3xl border px-6 py-6;
-        border-color: rgba(255, 255, 255, 0.25);
-        background-color: rgba(255, 255, 255, 0.05);
-        color: #ffffff;
-    }
-
-    .note-panel a,
-    .note-panel p,
-    .note-panel li,
-    .note-panel span {
-        color: inherit;
-    }
-
-    .divider {
-        @apply h-px w-full bg-border;
-    }
-
-    .el-pill {
-        @apply inline-flex items-center justify-center rounded-full border font-sans transition-all;
-        font-size: 0.94rem;
-        line-height: 1.47;
-        font-weight: 500;
-    }
-
-    .el-pill-black {
-        @apply inline-flex items-center justify-center rounded-full border border-black bg-black font-sans text-white transition-all;
-        font-size: 0.94rem;
-        line-height: 1.47;
-        font-weight: 500;
-        padding: 0 14px;
-        box-shadow: var(--el-shadow-card);
-    }
-
-    .el-pill-white {
-        @apply inline-flex items-center justify-center rounded-full border border-transparent bg-white font-sans text-black transition-all;
-        font-size: 0.94rem;
-        line-height: 1.47;
-        font-weight: 500;
-        padding: 0 14px;
-        box-shadow: var(--el-shadow-card);
-    }
-
-    .el-pill-warm {
-        @apply inline-flex items-center justify-center border border-transparent font-sans text-black transition-all;
-        font-size: 0.94rem;
-        line-height: 1.47;
-        font-weight: 500;
-        background: rgba(245, 242, 239, 0.8);
-        border-radius: 30px;
-        padding: 12px 20px 12px 14px;
-        box-shadow: var(--el-shadow-warm);
-    }
-
-    .el-surface-card {
-        @apply rounded-3xl border border-border bg-white;
-        box-shadow: var(--el-shadow-inset), var(--el-shadow-outline);
     }
 }

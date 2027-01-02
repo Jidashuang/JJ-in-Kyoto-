@@ -8,7 +8,7 @@ import {PageTitle} from "@/components/guide/Guide";
 export const metadata:Metadata={...pageMetadata({title:"My walk",description:"Reorder your saved stops, then open the route in Google Maps.",path:"/plan"}),robots:{index:false}};
 export default function PlanPage(){
   return <div className="wrap page">
-    <PageTitle label="Saved places" title="My walk" description="Reorder your stops, then open the route in Google Maps. Bookmarks stay in this browser."/>
+    <PageTitle label="Saved places" title="My walk" description="Reorder your stops, send a walk link to your phone, or open the route in Google Maps. Bookmarks stay in this browser."/>
     <Planner directory={[...directory,...places.filter(isReference).map(stopFor)]}/>
   </div>
 }

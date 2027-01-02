@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint --ignore-pattern '.claude/**' --ignore-pattern '.claire/**' --ignore-pattern '.next_pre_debug_*/**'",
+    "typecheck": "next typegen && tsc --noEmit",
     "audit:photos": "node scripts/audit-venue-photos.cjs",
     "prebuild": "node scripts/audit-venue-coverage.cjs --index-only",
     "predev": "node scripts/audit-venue-coverage.cjs --index-only",

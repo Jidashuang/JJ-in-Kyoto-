@@ -1,7 +1,7 @@
 import type { Place } from "@/types/place";
 import { realPlaces } from "@/data/real-places";
 import { PLACE_CATEGORIES, PLACE_TAGS } from "@/data/place-taxonomy";
-import { placeGalleryImage, placeHeroImage } from "@/data/image-assets";
+import { placeCoordinates } from "@/data/map/place-coordinates";
 import { getPlaceDisplayTier } from "@/lib/place-display-tier";
 import {
   normalizeNeighborhoodValue,
@@ -17,9 +17,7 @@ const DEFAULT_EXCERPT =
   "A curated Kyoto listing from the current guide.";
 const DEFAULT_BODY =
   "This entry collects the practical notes and editorial context for the place.";
-// Empty string lets SmartImage skip the <Image> request entirely and render
-// its editorial paper-and-serif fallback. Using a placeholder path that
-// doesn't exist on disk produces a 404 flicker before the fallback shows.
+// Empty string marks entries that do not have a legacy remote reference URL.
 const DEFAULT_HERO_IMAGE = "";
 
 const CATEGORY_WHITELIST = new Set<string>(PLACE_CATEGORIES);
@@ -130,7 +128,7 @@ function firstSentence(input?: string): string | undefined {
   return candidate.length > 0 ? candidate : undefined;
 }
 
-export const places: Place[] = realPlaces.map((item, index) => {
+export const places: Place[] = realPlaces.map((item) => {
   const category = mapCategories(item.category);
   const slug = normalizeSlug(item.slug || item.title || "");
   const resolvedSlug =
@@ -145,6 +143,7 @@ export const places: Place[] = realPlaces.map((item, index) => {
   );
 
   const tags = mapTags(item.tags ?? [], item.topPick, category);
+  const mappedCoord = placeCoordinates[resolvedSlug];
 
   return {
     slug: resolvedSlug,
@@ -155,8 +154,8 @@ export const places: Place[] = realPlaces.map((item, index) => {
     neighborhood,
     rawNeighborhood,
     canonicalNeighborhoodSlug,
-    lat: normalizeCoordinate(item.lat),
-    lng: normalizeCoordinate(item.lng),
+    lat: normalizeCoordinate(item.lat) ?? mappedCoord?.lat,
+    lng: normalizeCoordinate(item.lng) ?? mappedCoord?.lng,
     address: item.address,
     hours: item.hours,
     price: item.price,
@@ -193,13 +192,11 @@ export const places: Place[] = realPlaces.map((item, index) => {
     essence: item.essence?.trim() || undefined,
     sensory: item.sensory?.trim() || undefined,
     tip: item.tip?.trim() || undefined,
-    heroImage: item.heroImage || placeHeroImage() || DEFAULT_HERO_IMAGE,
+    heroImage: item.heroImage || DEFAULT_HERO_IMAGE,
     gallery:
       item.gallery && item.gallery.length > 0
         ? item.gallery
-        : index < 45 && placeGalleryImage()
-          ? [placeGalleryImage()!]
-          : undefined,
+        : undefined,
     featured: item.featured,
     topPick: item.topPick,
     sourceFeature: item.sourceFeature,

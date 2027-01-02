@@ -1,10 +1,10 @@
 # Venue photo audit
 
-- 57 public-directory entries; 18 have reusable high-resolution imagery in the manifest.
+- 59 public-directory entries; 20 have reusable high-resolution imagery in the manifest.
 - 39 need a venue-specific HD image; 33 have an old remote image reference that is not evidence of reuse permission.
 - 20 primary photos and 2 supplementary photos across visible and archive-only entries. Creative Commons photos are not all public domain.
 - Do not embed or regenerate an identifiable shop interior from an unlicensed photo; if using a future illustrated fallback, clearly label it and do not imply a photograph or current layout.
-- Suggested next pass: prioritize hero and standard entries; use an original photograph of the location or secure reuse terms and record the author. Older photographs and actual food shots have distinct captions.
+- Field-shoot priority: start with `seikosha` and `bolts-hardware-store` (which unlock photographic covers and photo share cards for Marutamachi and Kamigamo), then the remaining hero entries (`d-and-department-kyoto`, `wife-and-husband`, `kamisoe`) and standard walk anchors (`ichikawaya-coffee`, `soil-kyoto`, `kaikado`, `books-and-things`, `lifetime-kyoto`).
 
 A verified lower-resolution reference for [WIFE&HUSBAND](https://www.flickr.com/photos/188326905@N04/49893189387) is CC BY 2.0 (Goat Tree Designs); the original is 1024×824. The larger Flickr derivatives are upscaled and excluded from this HD collection.
 
@@ -19,6 +19,7 @@ A verified lower-resolution reference for [WIFE&HUSBAND](https://www.flickr.com/
 - いづ重 (izuju) — [carendt242](https://commons.wikimedia.org/wiki/File:Sushi_restaurant_in_front_of_Yasaka-jinja_by_carendt242.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), 1280×960. Historical exterior, 2008. The shop was renovated in 2023; this is not the current storefront. Web-size copy; display may crop.
 - 京うどん 生蕎麦 岡北 (okabashi) — [Cristina Bejarano (cristinabe)](https://www.flickr.com/photos/cristinabe/5199643475/), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), 2048×1536. courtyard, November 3, 2010. The photographer identifies this as Okakita in Kyoto. Unmodified 2048-pixel Flickr rendition.
 - 京豆腐 とようけ茶屋 (kyotofu-toyouke-jaya) — [hyougushi](https://www.flickr.com/photos/hyougushi/3557959459/), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), 2048×1365. TOYOUKE-CHAYA, Kyoto, May 17, 2009. The photographer identifies the momen tofu yudofu set at とようけ茶屋. Unmodified 2048-pixel Flickr rendition.
+- 晦庵 河道屋 (kaian-kawamichiya) — [George Dorn](https://commons.wikimedia.org/wiki/File:Entrance_of_noodle_restaurant_by_hapsavage_in_Kyoto.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), 1200×1600. Historical Fuyacho exterior, 2008. The shop entrance is now around the corner on Aneyakoji. Web-size copy; display may crop.
 - Barber Higuchi Grooming & Spa (barber-higuchi) — [David Lee](https://commons.wikimedia.org/wiki/File:Kyoto_(53854323141).jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), 1920×2400. Kyoto, by David Lee, via Wikimedia Commons. Barber Higuchi storefront. Web-size version. Display may crop.
 - 志津屋 京都駅店 (shizuya-kyoto-station-food) — [Yasu](https://commons.wikimedia.org/wiki/File:Sizuya_Carnet_sandwich.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), 2675×1783. Sizuya Carnet sandwich, photographed by Yasu on 31 March 2024. Original file, unchanged. The bakery lists this item at https://www.sizuya.co.jp/shop/kyotost.html; photograph of the product, not the branch.
 - 船岡温泉 (funaoka-onsen) — [Thirteen-fri](https://commons.wikimedia.org/wiki/File:Funaoka_Onsen_20180410_01.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), 1800×1350. Bathhouse exterior, 2018. Web-size copy; display may crop.
@@ -28,16 +29,24 @@ A verified lower-resolution reference for [WIFE&HUSBAND](https://www.flickr.com/
 - 蓮華王院 三十三間堂 (sanjusangendo) — [Kentaro Mame](https://commons.wikimedia.org/wiki/File:Sanjusangendo_%28135074369%29.jpeg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), 1800×1200. Temple photograph, 2016. Web-size copy; display may crop.
 - 渉成園 (shoseien) — [Oilstreet](https://commons.wikimedia.org/wiki/File:Shoseien_Kyoto_Japan01-r.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), 1800×1200. Garden view, 2023. Web-size copy; display may crop.
 - 東寺 弘法市 (toji-koboichi) — [MissionControl](https://commons.wikimedia.org/wiki/File:Oden_stall_at_the_market_of_Toji_by_MissionControl.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), 1280×960. Historic market scene, 2007. Web-size copy; display may crop.
+- 河井寛次郎記念館 (kawai-kanjiro-memorial-museum) — [Nicholas & Debra Jewell](https://commons.wikimedia.org/wiki/File:Kawai_Kanjiro%27s_House%2C_Kyoto_-_working_places.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), 1280×857. Museum interior, 2009. Web-size copy; display may crop.
 
-## Public directory: still needs a cleared photo
+## Public directory: still needs a cleared photo (ordered by priority)
 
+- 誠光社 (seikosha) — hero · unlocks neighborhood cover; legacy image reference, rights unverified
+- Bolts Hardware Store (bolts-hardware-store) — standard · unlocks neighborhood cover; legacy image reference, rights unverified
+- D&DEPARTMENT KYOTO (d-and-department-kyoto) — hero; legacy image reference, rights unverified
+- WIFE&HUSBAND (wife-and-husband) — hero; legacy image reference, rights unverified
+- かみ添 (kamisoe) — hero; legacy image reference, rights unverified
+- 市川屋珈琲 (ichikawaya-coffee) — standard; legacy image reference, rights unverified
+- Soil (soil-kyoto) — standard; legacy image reference, rights unverified
+- 開化堂 (kaikado) — standard; legacy image reference, rights unverified
+- Books & Things (books-and-things) — standard; legacy image reference, rights unverified
+- Lifetime (lifetime-kyoto) — standard; legacy image reference, rights unverified
 - ひつじ (hitsuji-kyoto) — minimal; legacy image reference, rights unverified
 - Amuca (amuca-kyoto) — minimal; legacy image reference, rights unverified
-- D&DEPARTMENT KYOTO (d-and-department-kyoto) — hero; legacy image reference, rights unverified
 - 古都香 (kotoka-kyoto) — minimal; legacy image reference, rights unverified
-- WIFE&HUSBAND (wife-and-husband) — hero; legacy image reference, rights unverified
 - Meditations (meditations-kyoto) — minimal; legacy image reference, rights unverified
-- 市川屋珈琲 (ichikawaya-coffee) — standard; legacy image reference, rights unverified
 - 喫茶アマゾン (cafe-amazon-kyoto) — minimal; legacy image reference, rights unverified
 - ナカガワ小麦店 (nakagawa-komugiten) — minimal; legacy image reference, rights unverified
 - ル・プチメック OMAKE (le-petitmec-omake) — minimal; legacy image reference, rights unverified
@@ -51,17 +60,10 @@ A verified lower-resolution reference for [WIFE&HUSBAND](https://www.flickr.com/
 - 京極かねよ (kyogoku-kaneyo) — minimal; legacy image reference, rights unverified
 - レボリューションブックス (revolution-books-kyoto) — minimal; legacy image reference, rights unverified
 - バー・ロッキングチェア (bar-licking-chair) — minimal; legacy image reference, rights unverified
-- Soil (soil-kyoto) — standard; legacy image reference, rights unverified
-- かみ添 (kamisoe) — hero; legacy image reference, rights unverified
 - 阿以波 (aiha) — minimal; legacy image reference, rights unverified
 - 郷土玩具 平田 (kyodo-gangu-hirata) — minimal; legacy image reference, rights unverified
-- 開化堂 (kaikado) — standard; legacy image reference, rights unverified
 - 辻和金網 (tsujiwa-kanaami) — minimal; legacy image reference, rights unverified
-- Bolts Hardware Store (bolts-hardware-store) — standard; legacy image reference, rights unverified
-- 誠光社 (seikosha) — hero; legacy image reference, rights unverified
-- Books & Things (books-and-things) — standard; legacy image reference, rights unverified
 - みたて (mitate-kyoto) — minimal; legacy image reference, rights unverified
-- Lifetime (lifetime-kyoto) — standard; legacy image reference, rights unverified
 - F.I.L. Kyoto (fil-kyoto) — minimal; legacy image reference, rights unverified
 - 五条ゲストハウス本館 (gojo-guesthouse-honkan) — minimal; legacy image reference, rights unverified
 - Len Kyoto Kawaramachi (len-kyoto-kawaramachi) — minimal; legacy image reference, rights unverified

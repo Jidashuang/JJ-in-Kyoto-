@@ -54,7 +54,7 @@ export function Itinerary({title,time,note,stops,choice,walking,finish,map}:Prop
       </div>
       <p className="byline">Check opening days and walking distances before you go.</p>
     </header>
-    <div className="walk-body">
+    <div className="walk-body" data-choice={choice?.kind} data-selected={selected?"true":undefined}>
       {map}
       <ol className="timeline">{sequence.map((s,i)=><li key={s.slug}>
         <span className="index">{folio(i+1)}</span>

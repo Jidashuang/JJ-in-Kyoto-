@@ -89,9 +89,9 @@ export const realNeighborhoods: RealNeighborhood[] = [
     bestFor: ["classic Kyoto cafés, diners, and long-running shops"],
     whenToGo: "weekday mornings before peak crowds",
     halfDayRoute:
-      "Start at Izuju for a pressed-sushi lunch, then wander into Gion's smaller lanes before finding Hitsuji for a coffee or late-afternoon sweets pause.",
-    anchorPlaceSlugs: ["izuju", "hitsuji-kyoto", "suehiro-kyoto"],
-    placeSlugs: ["izuju", "hitsuji-kyoto", "suehiro-kyoto"],
+      "Start at Izuju for a pressed-sushi lunch, then wander into Gion's quieter northern lanes for art monographs at Books & Things or a late-afternoon pause at Hitsuji.",
+    anchorPlaceSlugs: ["izuju", "books-and-things", "hitsuji-kyoto"],
+    placeSlugs: ["izuju", "books-and-things", "hitsuji-kyoto"],
     featured: true,
   },
   {
@@ -135,7 +135,7 @@ export const realNeighborhoods: RealNeighborhood[] = [
     slug: "okazaki",
     name: "Okazaki",
     intro:
-      "Okazaki runs at a different pace from central Kyoto — lower, slower, with a canal that takes its time. The museums are clustered here, but so is Okabashi's udon counter, which has nothing to do with the museums and everything to do with a good midday meal. The half-day combination of canal walk, exhibition, and proper lunch is easy and worth building.",
+      "Okazaki runs at a different pace from central Kyoto — lower, slower, with a canal that takes its time. The museums are clustered here, but so is Okakita's udon counter, which has nothing to do with the museums and everything to do with a good midday meal. The half-day combination of canal walk, exhibition, and proper lunch is easy and worth building.",
     hook: "East Kyoto at walking pace — canal, udon, no agenda.",
     heroImage: "https://www.soil-kyoto.com/access/images/img05.jpg",
     lat: 35.0138,
@@ -144,7 +144,7 @@ export const realNeighborhoods: RealNeighborhood[] = [
     bestFor: ["museum-and-cafe combinations"],
     whenToGo: "weekday afternoons at a slower pace",
     halfDayRoute:
-      "Lunch at Okabashi for udon, then browse Soil Kyoto for vintage objects, before walking the canal toward the Heian Shrine.",
+      "Lunch at Okakita for udon, then browse Soil Kyoto for vintage objects, before walking the canal toward the Heian Shrine.",
     anchorPlaceSlugs: ["okabashi", "soil-kyoto"],
     placeSlugs: ["okabashi", "soil-kyoto"],
     featured: false,
@@ -254,19 +254,19 @@ export const realNeighborhoods: RealNeighborhood[] = [
     slug: "sanjo",
     name: "Sanjo",
     intro:
-      "Naito Shoten has been selling brooms, brushes, and cleaning tools from the same address on Sanjo for generations. Its customers are not tourists curious about craft — they are restaurants restocking mops, homeowners buying brushes that work, people who need a good broom. That specificity — serving real households, not lifestyle fantasy — is what makes the Sanjo strip worth walking.",
-    hook: "The street that still sells brooms to real households.",
+      "Walk west from Sanjo Bridge and Kyoto's older commercial spine reveals itself one storey above eye level — early-twentieth-century brick facades, narrow wooden shopfronts, and merchant houses that survived modernization intact. Just off the avenue on Aneyakoji, Misoka-an Kawamichiya still serves cold soba in a low-ceilinged wooden room, while Rokuyosha, Smart Coffee, and Inoda's main room sit within ten minutes of each other along the same east–west walk.",
+    hook: "Look up at the second storeys — Kyoto's old commercial spine, walked east to west.",
     heroImage:
-      "https://www.kyotokan.jp/wp-content/uploads/2022/06/naito_karutamidashi-850x580.png",
+      "https://www.smartcoffee.jp/wordpress/wp-content/themes/smartcoffee_official_theme/images/bg/bg_information.jpg",
     lat: 35.0098,
     lng: 135.7698,
     tags: ["Classic", "Walkable"],
     bestFor: ["wandering on foot between multiple stops"],
-    whenToGo: "weekday mornings before peak crowds",
+    whenToGo: "weekday afternoons after the midday rush",
     halfDayRoute:
-      "Walk the Sanjo strip east from the bridge, stopping at Naito Shoten for brushes and brooms, then continue toward Higashiyama.",
-    anchorPlaceSlugs: ["kikyori-naito-shoten"],
-    placeSlugs: ["kikyori-naito-shoten"],
+      "Start with soba at Misoka-an Kawamichiya just north of Sanjo, or walk west from the bridge past Rokuyosha, Smart Coffee, and Inoda Coffee, picking one room to sit down.",
+    anchorPlaceSlugs: ["kaian-kawamichiya"],
+    placeSlugs: ["kaian-kawamichiya"],
     featured: false,
   },
   {
